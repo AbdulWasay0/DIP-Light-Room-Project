@@ -1,10 +1,8 @@
-# PixelStudio | Detail / Unsharp Mask
 import numpy as np
 import cv2
 from pixels import clamp255
 
 # ------------------------------------------------------------------
-# Start apply_unsharp_mask
 # Add the high frequency residual where it exceeds the threshold.
 # ------------------------------------------------------------------
 def apply_unsharp_mask(rgba: np.ndarray, amount: float, radius: float, threshold: float = 0.0) -> np.ndarray:
@@ -23,4 +21,3 @@ def apply_unsharp_mask(rgba: np.ndarray, amount: float, radius: float, threshold
         rgb_f = rgb_f + diff * factor
     out[..., :3] = clamp255(rgb_f)
     return out
-# End apply_unsharp_mask

@@ -1,13 +1,11 @@
-# Photo Library | Render at full resolution, preserving requested output dimensions.
 from flask import Response
 from photo_library.save import encode_image
 from pipeline import process_image_pipeline
 
 
 # ------------------------------------------------------------------
-# Start export_image
-# Render image with the settings in data and return encoded bytes with size
-# headers.
+# Process the final image at full requested resolution.
+# Return the encoded image and dimensions for downloading.
 # ------------------------------------------------------------------
 def export_image(image, data):
     result = process_image_pipeline(image, data["params"], max_preview_dim=None)
@@ -16,4 +14,3 @@ def export_image(image, data):
         "X-Output-Width": str(result["width"]),
         "X-Output-Height": str(result["height"]),
     })
-# End export_image

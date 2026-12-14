@@ -1,10 +1,8 @@
-# PixelStudio | Detail / Bilateral Filter
 import numpy as np
 import cv2
 from pixels import clamp255
 
 # ------------------------------------------------------------------
-# Start bilateral_filter_rgba
 # Blend a spatial and color weighted blur to protect edges.
 # ------------------------------------------------------------------
 def bilateral_filter_rgba(rgba: np.ndarray, sigma_space: float = 2.0, sigma_color: float = 30.0, strength: float = 100.0) -> np.ndarray:
@@ -22,4 +20,3 @@ def bilateral_filter_rgba(rgba: np.ndarray, sigma_space: float = 2.0, sigma_colo
     else:
         out[..., :3] = filtered
     return out
-# End bilateral_filter_rgba

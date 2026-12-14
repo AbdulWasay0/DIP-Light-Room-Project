@@ -1,8 +1,4 @@
-# PixelStudio | Crop Transform / Crop
-
-
 # ------------------------------------------------------------------
-# Start crop
 # Convert normalized crop fractions to a bounded pixel rectangle.
 # ------------------------------------------------------------------
 def crop(img, transform):
@@ -17,4 +13,3 @@ def crop(img, transform):
     if cx != 0 or cy != 0 or cw != iw or ch != ih:
         img = img.crop((cx, cy, cx + cw, cy + ch))
     return img
-# End crop

@@ -1,4 +1,3 @@
-# PixelStudio | Pipeline
 from PIL import Image
 from detail.gaussian_filter import gaussian_blur_rgba
 from detail.median_filter import median_filter_rgba
@@ -19,8 +18,6 @@ from effects.gaussian_blur import apply_effects_gaussian_blur
 
 # ------------------------------------------------------------------
 # Start process_image_pipeline
-# Rebuild each preview or export from the original. Each stage passes its pixels
-# to the next, so repeated slider changes do not accumulate edits.
 # ------------------------------------------------------------------
 def process_image_pipeline(
     pil_img: Image.Image,
@@ -30,37 +27,40 @@ def process_image_pipeline(
     compute_orig_hist: bool = False,
 ) -> dict:
     # 1. Geometric transformations
-    # compute_orig_hist requests a second histogram before the tonal edits.
-    # max_preview_dim caps the long side. skip_crop exposes the entire frame for the overlay.
-    # Start with pil_img and page settings in params. Return RGBA pixels, size and histograms.
     rgba = render_transformed_rgba(
         pil_img,
-        params.get("transform", {}),
-        max_preview_dim=max_preview_dim,
+        params.get("transform", {}), #tilt etc
+        max_preview_dim=max_preview_dim, 
         skip_crop=skip_crop,
     )
-    h, w = rgba.shape[:2]
-
+    h, w = rgba.shape[:2] #hxw
+    
+    #Computes histogram of the original image if compute_orig_hist is True, otherwise sets orig_hist to None
     orig_hist = compute_histogram(rgba) if compute_orig_hist else None
 
-    # 2 & 3. Light, Tone Curve & Color
+    # 2 & 3. Light, Brightness and Color adjustments
     rgba = apply_light_and_color(rgba, params)
 
     # 4. Detail Enhancement & Noise Reduction
     detail = params.get("detail", {})
+    
+    #Median 
     median_k = int(detail.get("medianKernel", 0) or 0)
     if median_k in (3, 5):
         rgba = median_filter_rgba(rgba, median_k)
-
+    
+    #Gaussian Blur
     gauss_nr = float(detail.get("gaussianNR", 0) or 0)
     if gauss_nr > 0:
         rgba = gaussian_blur_rgba(rgba, gauss_nr * 0.4)
-
+    
+    #Noise Reduction
     lum_nr = float(detail.get("luminanceNR", 0) or 0)
     col_nr = float(detail.get("colorNR", 0) or 0)
     if lum_nr > 0 or col_nr > 0:
         rgba = apply_ycbcr_noise_reduction(rgba, lum_nr, col_nr)
 
+    # Bilateral Filter (Smoothing images while preserving edges)
     bilat_str = float(detail.get("bilateralStrength", 0) or 0)
     if bilat_str > 0:
         rgba = bilateral_filter_rgba(
@@ -70,6 +70,7 @@ def process_image_pipeline(
             bilat_str,
         )
 
+    #Unsharp Mask (Enhancing edges and details in the image)
     unsharp_amt = float(detail.get("unsharpAmount", 0) or 0)
     if unsharp_amt > 0:
         rgba = apply_unsharp_mask(
@@ -83,23 +84,29 @@ def process_image_pipeline(
 
     # 5. Effects
     effects = params.get("effects", {})
+
+    #Dehaze (Reducing haze or fog in the image)
     dehaze = float(effects.get("dehaze", 0) or 0)
     if dehaze > 0:
         rgba = apply_dehaze(rgba, dehaze)
 
+    #Texture and Clarity (Enhancing texture and clarity in the image)
     texture = float(effects.get("texture", 0) or 0)
     clarity = float(effects.get("clarity", 0) or 0)
     if texture != 0 or clarity != 0:
         rgba = apply_texture_and_clarity(rgba, texture, clarity)
 
+    #Apply sharpening effects and Gaussian blur
     rgba = apply_effects_sharpening(rgba, effects)
 
     rgba = apply_effects_gaussian_blur(rgba, effects)
 
+    #Lens Blur (Simulating the effect of a shallow depth of field)
     lens_blur = float(effects.get("lensBlur", 0) or 0)
     if lens_blur > 0:
         rgba = lens_blur_rgba(rgba, lens_blur * 0.5)
 
+    #effects like invert, fade, vignette, and grain
     if (
         effects.get("invert")
         or float(effects.get("fade", 0) or 0) > 0
@@ -109,11 +116,15 @@ def process_image_pipeline(
         rgba = apply_post_effects(rgba, effects)
 
     # 6. Advanced DIP Operations Stack
+    #Loop through the advanced operations
+    #Like Grayscle, gaussian blur, edge detection, etc. and apply them to the image
     for op in params.get("advancedOps", []) or []:
         rgba = apply_advanced_operation(rgba, op)
 
+    #Compute the histogram of the processed image
     proc_hist = compute_histogram(rgba)
 
+    #returns a dictionary containing the processed image data, its dimensions, and histograms of both the original and processed images
     return {
         "rgba": rgba,
         "width": w,
@@ -121,4 +132,3 @@ def process_image_pipeline(
         "processedHistogram": proc_hist,
         "originalHistogram": orig_hist,
     }
-# End process_image_pipeline

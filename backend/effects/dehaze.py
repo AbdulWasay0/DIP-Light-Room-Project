@@ -1,4 +1,3 @@
-# PixelStudio | Effects / Dehaze
 import numpy as np
 from pixels import clamp255
 
@@ -24,4 +23,3 @@ def apply_dehaze(rgba: np.ndarray, amount: float) -> np.ndarray:
     recovered = (rgb_f - atm[None, None, :]) / t + atm[None, None, :]
     out[..., :3] = clamp255(recovered)
     return out
-# End apply_dehaze

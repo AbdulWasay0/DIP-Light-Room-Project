@@ -1,4 +1,3 @@
-# PixelStudio | Effects / Gaussian Blur
 from detail.gaussian_filter import gaussian_blur_rgba
 
 # ------------------------------------------------------------------
@@ -11,4 +10,3 @@ def apply_effects_gaussian_blur(rgba, effects):
     if eff_blur > 0:
         rgba = gaussian_blur_rgba(rgba, eff_blur * 0.6)
     return rgba
-# End apply_effects_gaussian_blur

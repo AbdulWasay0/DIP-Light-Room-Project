@@ -1,8 +1,6 @@
-# PixelStudio | Color / Grayscale
 import numpy as np
 
 # ------------------------------------------------------------------
-# Start grayscale
 # Blend RGB toward Rec.709 luminance.
 # ------------------------------------------------------------------
 def grayscale(r, g, b, color):
@@ -14,4 +12,3 @@ def grayscale(r, g, b, color):
         g = g + (lum_v - g) * gray_amt
         b = b + (lum_v - b) * gray_amt
     return r, g, b
-# End grayscale

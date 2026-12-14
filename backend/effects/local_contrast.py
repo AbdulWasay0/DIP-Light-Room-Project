@@ -1,11 +1,9 @@
-# PixelStudio | Effects / Local Contrast
 import numpy as np
 from pixels import clamp255
 from effects.texture import apply_texture
 from effects.clarity import apply_clarity
 
 # ------------------------------------------------------------------
-# Start apply_texture_and_clarity
 # Keep floating point precision between texture and clarity.
 # ------------------------------------------------------------------
 def apply_texture_and_clarity(rgba: np.ndarray, texture: float, clarity: float) -> np.ndarray:
@@ -18,4 +16,3 @@ def apply_texture_and_clarity(rgba: np.ndarray, texture: float, clarity: float) 
 
     out[..., :3] = clamp255(rgb_f)
     return out
-# End apply_texture_and_clarity

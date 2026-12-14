@@ -1,8 +1,6 @@
-# PixelStudio | Light / Whites
 import numpy as np
 
 # ------------------------------------------------------------------
-# Start whites
 # Weight bright levels by the cube of intensity.
 # ------------------------------------------------------------------
 def whites(t, light):
@@ -11,4 +9,3 @@ def whites(t, light):
     if whites != 0.0:
         t = t + whites * 0.25 * np.power(t, 3.0)
     return t
-# End whites

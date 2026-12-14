@@ -1,8 +1,6 @@
-# PixelStudio | Light / Gamma
 import numpy as np
 
 # ------------------------------------------------------------------
-# Start gamma
 # Apply inverse gamma to normalized levels, then restore the byte scale.
 # ------------------------------------------------------------------
 def gamma(v, light):
@@ -12,4 +10,3 @@ def gamma(v, light):
     if abs(gamma - 1.0) > 0.001:
         v = 255.0 * np.power(v / 255.0, inv_gamma)
     return v
-# End gamma

@@ -1,4 +1,3 @@
-# Detail Enhancement | Convert to luminance and color planes once for both denoisers.
 from detail.chroma_noise import reduce_chroma
 from detail.luminance_noise import reduce_luminance
 # PixelStudio | Detail / Noise Reduction
@@ -8,7 +7,6 @@ import cv2
 from pixels import clamp255
 
 # ------------------------------------------------------------------
-# Start apply_ycbcr_noise_reduction
 # Separate brightness from color in YCbCr so each type of noise can be reduced
 # independently.
 # ------------------------------------------------------------------
@@ -27,4 +25,3 @@ def apply_ycbcr_noise_reduction(rgba: np.ndarray, lum_strength: float, color_str
     ycrcb_u8 = clamp255(ycrcb)
     out[..., :3] = cv2.cvtColor(ycrcb_u8, cv2.COLOR_YCrCb2RGB)
     return out
-# End apply_ycbcr_noise_reduction

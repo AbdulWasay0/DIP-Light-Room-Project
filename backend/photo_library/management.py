@@ -1,11 +1,10 @@
-# Photo Library | The signed cookie holds an owner ID, never the photo itself.
 import secrets
 from time import monotonic
 from threading import RLock
 from flask import abort, session, current_app
 
 images = {}
-lock = RLock()
+lock = RLock() #Reentrant Lock
 
 
 # ------------------------------------------------------------------
@@ -18,30 +17,24 @@ def expire_images():
         for key, (_, last_used) in list(images.items()):
             if last_used < cutoff:
                 del images[key]
-# End expire_images
-
 
 # ------------------------------------------------------------------
-# Start store_image
-# Associate the decoded image with this browser and its last access time.
+# Store_image Associate the decoded image with this browser and its last access time.
 # ------------------------------------------------------------------
 def store_image(image_id, image):
     owner = session.setdefault("library", secrets.token_hex(16))
     with lock:
         expire_images()
         images[owner, image_id] = image, monotonic()
-# End store_image
 
 
 # ------------------------------------------------------------------
-# Start image_count
 # Only count the current visitor's originals.
 # ------------------------------------------------------------------
 def image_count():
     with lock:
         expire_images()
         return sum(owner == session.get("library") for owner, _ in images)
-# End image_count
 
 
 # ------------------------------------------------------------------
@@ -50,7 +43,7 @@ def image_count():
 # ------------------------------------------------------------------
 def get_image(image_id):
     # A restart clears RAM, so an old tab may refer to a missing original.
-    # Find image_id in memory and return its original Pillow image or a 404.
+    # Find image_id in memory and return its original image or a 404.
     key = (session.get("library"), image_id)
     with lock:
         expire_images()
@@ -59,22 +52,18 @@ def get_image(image_id):
         image, _ = images[key]
         images[key] = image, monotonic()
         return image
-# End get_image
 
 
 # ------------------------------------------------------------------
-# Start remove_image
 # Release the original for image_id and return its deletion receipt.
 # ------------------------------------------------------------------
 def remove_image(image_id):
     with lock:
         images.pop((session.get("library"), image_id), None)
     return {"deleted": image_id}
-# End remove_image
 
 
 # ------------------------------------------------------------------
-# Start clear_library
 # Release only this browser's originals.
 # ------------------------------------------------------------------
 def clear_library():
@@ -83,4 +72,3 @@ def clear_library():
             if key[0] == session.get("library"):
                 del images[key]
     return {"cleared": True}
-# End clear_library

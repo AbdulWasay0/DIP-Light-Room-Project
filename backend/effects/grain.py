@@ -1,9 +1,7 @@
-# PixelStudio | Effects / Grain
 import numpy as np
 import math
 
 # ------------------------------------------------------------------
-# Start apply_grain
 # Expand seeded random noise blocks to match image resolution.
 # ------------------------------------------------------------------
 def apply_grain(rgb_f, effects):
@@ -23,4 +21,3 @@ def apply_grain(rgb_f, effects):
             grid = np.repeat(np.repeat(grid, grain_size, axis=0), grain_size, axis=1)[:h, :w]
         rgb_f = rgb_f + grid[..., None]
     return rgb_f
-# End apply_grain

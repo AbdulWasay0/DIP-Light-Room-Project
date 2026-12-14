@@ -1,8 +1,6 @@
-# PixelStudio | Detail / Sharpening
 from detail.unsharp_mask import apply_unsharp_mask
 
 # ------------------------------------------------------------------
-# Start apply_detail_sharpening
 # Use the detail radius with a fixed two-level threshold.
 # ------------------------------------------------------------------
 def apply_detail_sharpening(rgba, detail):
@@ -16,4 +14,3 @@ def apply_detail_sharpening(rgba, detail):
             2.0,
         )
     return rgba
-# End apply_detail_sharpening

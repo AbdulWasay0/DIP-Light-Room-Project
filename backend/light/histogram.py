@@ -2,7 +2,6 @@
 import numpy as np
 
 # ------------------------------------------------------------------
-# Start compute_histogram
 # Count pixels at each level from 0 to 255 for red, green, blue and luminance.
 # The graph shows how often each level occurs.
 # ------------------------------------------------------------------
@@ -54,4 +53,3 @@ def compute_histogram(rgba: np.ndarray) -> dict:
         "shadowClippedPct": round(shadow_pct, 3),
         "highlightClippedPct": round(high_pct, 3),
     }
-# End compute_histogram

@@ -1,8 +1,6 @@
-# PixelStudio | Color / Sepia
 import numpy as np
 
 # ------------------------------------------------------------------
-# Start sepia
 # Blend the warm sepia matrix with the incoming channels.
 # ------------------------------------------------------------------
 def sepia(r, g, b, color):
@@ -16,4 +14,3 @@ def sepia(r, g, b, color):
         g = g + (sg - g) * sepia_amt
         b = b + (sb - b) * sepia_amt
     return r, g, b
-# End sepia

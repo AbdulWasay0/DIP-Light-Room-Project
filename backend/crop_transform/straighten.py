@@ -1,9 +1,7 @@
-# PixelStudio | Crop Transform / Straighten
 import math
 from PIL import Image
 
 # ------------------------------------------------------------------
-# Start straighten
 # Rotate around the center and zoom to hide empty corners.
 # ------------------------------------------------------------------
 def straighten(img, transform):
@@ -25,4 +23,3 @@ def straighten(img, transform):
         top = (zh - ih) // 2
         img = zoomed.crop((left, top, left + iw, top + ih))
     return img
-# End straighten

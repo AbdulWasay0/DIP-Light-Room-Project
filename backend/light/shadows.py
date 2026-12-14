@@ -1,8 +1,6 @@
-# PixelStudio | Light / Shadows
 import numpy as np
 
 # ------------------------------------------------------------------
-# Start shadows
 # Lift or lower shadows with a smooth highlight cutoff.
 # ------------------------------------------------------------------
 def shadows(t, light):
@@ -11,4 +9,3 @@ def shadows(t, light):
     if shadows != 0.0:
         t = t + shadows * 0.45 * np.power(1.0 - t, 2.0) * (1.0 - np.power(t, 4.0))
     return t
-# End shadows

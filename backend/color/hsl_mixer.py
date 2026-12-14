@@ -1,4 +1,3 @@
-# PixelStudio | Color / Hsl Mixer
 import numpy as np
 import math
 from color.conversions import _rgb_to_hsl_vec
@@ -19,7 +18,6 @@ HSL_CENTERS = [
 ]
 
 # ------------------------------------------------------------------
-# Start hsl_mixer
 # Feather eight hue bands with cosine weights before global presence
 # adjustments.
 # ------------------------------------------------------------------
@@ -67,4 +65,3 @@ def hsl_mixer(r, g, b, color, hsl_cfg):
         rgb_u8 = _hsl_to_rgb_vec(h, s, l).astype(np.float32)
         r, g, b = rgb_u8[..., 0], rgb_u8[..., 1], rgb_u8[..., 2]
     return r, g, b
-# End hsl_mixer

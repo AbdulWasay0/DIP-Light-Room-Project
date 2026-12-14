@@ -1,12 +1,10 @@
-# Photo Library | Encode the edited pixels for a local browser download.
 from PIL import Image
 import io
 
 
 # ------------------------------------------------------------------
-# Start encode_image
-# Use format_name and fractional quality to return encoded RGBA data and a MIME
-# type.
+# Convert processed RGBA pixels into JPEG, WebP, or PNG format.
+# Return encoded image bytes type for downloading.
 # ------------------------------------------------------------------
 def encode_image(rgba, format_name, quality):
     pil_out = Image.fromarray(rgba, mode="RGBA")
@@ -24,4 +22,3 @@ def encode_image(rgba, format_name, quality):
         pil_out.save(buf, format="PNG")
         media_type = "image/png"
     return buf.getvalue(), media_type
-# End encode_image

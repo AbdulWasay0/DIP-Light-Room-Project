@@ -1,8 +1,6 @@
-# PixelStudio | Crop Transform / Resize
 from PIL import Image
 
 # ------------------------------------------------------------------
-# Start resize
 # Use Lanczos resampling and limit only the preview dimensions.
 # ------------------------------------------------------------------
 def resize(img, transform, max_preview_dim):
@@ -20,4 +18,3 @@ def resize(img, transform, max_preview_dim):
         if (fw, fh) != img.size:
             img = img.resize((fw, fh), Image.Resampling.LANCZOS)
     return img
-# End resize

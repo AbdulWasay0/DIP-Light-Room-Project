@@ -1,10 +1,7 @@
-# PixelStudio | Color / Conversions
-# Color. Convert between RGB and hue, saturation and lightness planes.
 import numpy as np
 from pixels import clamp255
 
 # ------------------------------------------------------------------
-# Start _rgb_to_hsl_vec
 # Use channel extrema to return hue in degrees and unit saturation and lightness
 # planes.
 # ------------------------------------------------------------------
@@ -31,11 +28,8 @@ def _rgb_to_hsl_vec(rgb_f: np.ndarray):
     h[mask_b] = ((r[mask_b] - g[mask_b]) / d[mask_b]) + 4.0
     h = (h * 60.0) % 360.0
     return h, s, l
-# End _rgb_to_hsl_vec
-
 
 # ------------------------------------------------------------------
-# Start _hue_to_rgb_vec
 # Interpolate between lower and upper bounds p and q using the wrapped hue
 # fraction t.
 # ------------------------------------------------------------------
@@ -49,11 +43,8 @@ def _hue_to_rgb_vec(p: np.ndarray, q: np.ndarray, t: np.ndarray) -> np.ndarray:
     out[m2] = q[m2]
     out[m3] = p[m3] + (q[m3] - p[m3]) * (2.0 / 3.0 - tt[m3]) * 6.0
     return out
-# End _hue_to_rgb_vec
-
 
 # ------------------------------------------------------------------
-# Start _hsl_to_rgb_vec
 # Turn hue degrees and unit saturation and lightness into three byte channels.
 # ------------------------------------------------------------------
 def _hsl_to_rgb_vec(h: np.ndarray, s: np.ndarray, l: np.ndarray) -> np.ndarray:
@@ -70,11 +61,8 @@ def _hsl_to_rgb_vec(h: np.ndarray, s: np.ndarray, l: np.ndarray) -> np.ndarray:
     b = np.where(achromatic, l, b)
     rgb = np.stack([r, g, b], axis=-1) * 255.0
     return clamp255(rgb)
-# End _hsl_to_rgb_vec
-
 
 # ------------------------------------------------------------------
-# Start _hsl_single_to_rgb
 # Convert the grading wheel settings h, s, l into one RGB triplet.
 # ------------------------------------------------------------------
 def _hsl_single_to_rgb(h: float, s: float, l: float):
@@ -84,4 +72,3 @@ def _hsl_single_to_rgb(h: float, s: float, l: float):
         np.array([[l]], dtype=np.float32),
     )
     return float(rgb[0, 0, 0]), float(rgb[0, 0, 1]), float(rgb[0, 0, 2])
-# End _hsl_single_to_rgb

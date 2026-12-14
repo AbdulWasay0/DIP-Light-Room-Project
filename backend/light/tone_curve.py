@@ -1,8 +1,6 @@
-# PixelStudio | Light / Tone Curve
 import numpy as np
 
 # ------------------------------------------------------------------
-# Start build_curve_lut
 # Light. Interpolate control points to map each input level to a new intensity.
 # ------------------------------------------------------------------
 def build_curve_lut(points) -> np.ndarray:

@@ -1,4 +1,3 @@
-# PixelStudio | Local Flask API used by all nine editor pages.
 from pathlib import Path
 import socket
 import os
@@ -28,38 +27,31 @@ catalog = json.loads((root / "advanced_dip/catalog.json").read_text(encoding="ut
 
 
 # ------------------------------------------------------------------
-# Start editor
-# Serve the compiled editor HTML from the local build directory.
+# Starting editor
 # ------------------------------------------------------------------
 @app.get("/")
 def editor():
     return app.send_static_file("index.html")
-# End editor
 
 
 # ------------------------------------------------------------------
-# Start error_response
-# Translate a Flask HTTP error into a JSON detail and its original status code.
+# Handles error_response
 # ------------------------------------------------------------------
 @app.errorhandler(HTTPException)
 def error_response(error):
     return {"detail": error.description}, error.code
-# End error_response
 
 
 # ------------------------------------------------------------------
 # Start health
-# Count resident originals and return the local engine status.
 # ------------------------------------------------------------------
 @app.get("/api/health")
 def health():
     return {"status": "ok", "engine": "python", "imagesLoaded": image_count()}
-# End health
 
 
 # ------------------------------------------------------------------
-# Start settings
-# Precompute all eight sets once per editor load so preset clicks stay instant.
+# Uses Presets and Default Algos
 # ------------------------------------------------------------------
 @app.get("/api/editor")
 def settings():
@@ -67,23 +59,18 @@ def settings():
     presets = [dict(id=p["id"], name=p["name"], description=p["description"],
                     params=apply_preset(p)) for p in PRESETS]
     return dict(defaults=DEFAULTS, presets=presets, catalog=catalog)
-# End settings
 
 
 # ------------------------------------------------------------------
-# Start curve
-# Interpolate the posted control points and return 256 levels for the SVG graph.
+# Handle curves control points and return 256 levels for the SVG graph.
 # ------------------------------------------------------------------
 @app.post("/api/curve")
 def curve():
     return build_curve_lut(request.get_json()["points"]).tolist()
-# End curve
 
 
 # ------------------------------------------------------------------
-# Start geometry
-# Read source dimensions and transform controls. Return displayed sizes or a
-# requested edit patch.
+# Read source dimensions and transform controls. Return displayed sizes.
 # ------------------------------------------------------------------
 @app.post("/api/geometry")
 def geometry():
@@ -95,25 +82,21 @@ def geometry():
     if "axis" in data:
         return change_size(dims, transform, data["axis"], data["value"])
     return dims
-# End geometry
 
 
 # ------------------------------------------------------------------
-# Start upload
 # Pass the multipart file to the library and return thumbnail metadata.
 # ------------------------------------------------------------------
 @app.post("/api/images/upload")
 def upload():
     return upload_image(request.files.get("file"))
-# End upload
 
-
+#For image removal and clearing the library.
 app.add_url_rule("/api/images/<image_id>", view_func=remove_image, methods=["DELETE"])
 app.add_url_rule("/api/images", view_func=clear_library, methods=["DELETE"])
 
 
 # ------------------------------------------------------------------
-# Start edit_request
 # Read JSON and return the validated settings envelope, rejecting missing
 # parameters.
 # ------------------------------------------------------------------
@@ -122,27 +105,22 @@ def edit_request():
     if not isinstance(data, dict) or not isinstance(data.get("params"), dict):
         abort(400, description="Expected editor parameters.")
     return data
-# End edit_request
 
 
 # ------------------------------------------------------------------
-# Start process
 # Look up image_id and return its rendered preview and histogram data.
 # ------------------------------------------------------------------
 @app.post("/api/images/<image_id>/process")
 def process(image_id):
     return render_preview(get_image(image_id), edit_request())
-# End process
 
 
 # ------------------------------------------------------------------
-# Start export
 # Look up image_id and return the requested full-size file response.
 # ------------------------------------------------------------------
 @app.post("/api/images/<image_id>/export")
 def export(image_id):
     return export_image(get_image(image_id), edit_request())
-# End export
 
 
 if __name__ == "__main__":

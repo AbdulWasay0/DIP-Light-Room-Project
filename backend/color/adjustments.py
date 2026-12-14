@@ -1,4 +1,3 @@
-# PixelStudio | Color / Adjustments
 import numpy as np
 from pixels import clamp255
 from light.tone_curve import build_curve_lut
@@ -11,7 +10,6 @@ from color.grayscale import grayscale
 from color.sepia import sepia
 
 # ------------------------------------------------------------------
-# Start apply_light_and_color
 # Light and Color. Compose tone tables, then process RGB planes without changing
 # alpha.
 # ------------------------------------------------------------------
@@ -60,4 +58,3 @@ def apply_light_and_color(rgba: np.ndarray, params: dict) -> np.ndarray:
     out[..., 1] = clamp255(g)
     out[..., 2] = clamp255(b)
     return out
-# End apply_light_and_color

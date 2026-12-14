@@ -15,4 +15,3 @@ def apply_clarity(rgb_f, clarity):
         factor = (clarity / 100.0) * 0.75
         rgb_f = np.clip(rgb_f + (rgb_f - wide_blur) * factor * mid_weight, 0.0, 255.0)
     return rgb_f
-# End apply_clarity

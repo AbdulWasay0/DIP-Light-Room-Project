@@ -1,8 +1,6 @@
-# PixelStudio | Color / Rgb Channel Mixer
 import numpy as np
 
 # ------------------------------------------------------------------
-# Start rgb_channel_mixer
 # Multiply each channel by its own gain percentage.
 # ------------------------------------------------------------------
 def rgb_channel_mixer(r, g, b, color):
@@ -15,4 +13,3 @@ def rgb_channel_mixer(r, g, b, color):
         g = np.clip(g * g_chan, 0.0, 255.0)
         b = np.clip(b * b_chan, 0.0, 255.0)
     return r, g, b
-# End rgb_channel_mixer

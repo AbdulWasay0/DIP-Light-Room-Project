@@ -1,8 +1,6 @@
-# PixelStudio | Effects / Sharpening
 from detail.unsharp_mask import apply_unsharp_mask
 
 # ------------------------------------------------------------------
-# Start apply_effects_sharpening
 # Scale the effect amount by 1.1 and use a fixed radius.
 # ------------------------------------------------------------------
 def apply_effects_sharpening(rgba, effects):
@@ -11,4 +9,3 @@ def apply_effects_sharpening(rgba, effects):
     if eff_sharp > 0:
         rgba = apply_unsharp_mask(rgba, eff_sharp * 1.1, 1.0, 1.0)
     return rgba
-# End apply_effects_sharpening

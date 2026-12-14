@@ -1,8 +1,6 @@
-# PixelStudio | Color / Saturation
 import numpy as np
 
 # ------------------------------------------------------------------
-# Start saturation
 # Scale saturation uniformly within the valid range.
 # ------------------------------------------------------------------
 def saturation(s, sat_adj):
@@ -10,4 +8,3 @@ def saturation(s, sat_adj):
     if sat_adj != 0.0:
         s = np.clip(s * (1.0 + sat_adj), 0.0, 1.0)
     return s
-# End saturation

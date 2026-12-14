@@ -1,8 +1,4 @@
-# PixelStudio | Light / Contrast
-
-
 # ------------------------------------------------------------------
-# Start contrast
 # Move levels away from midpoint 127.5 for more contrast or toward it for less.
 # The midpoint stays fixed.
 # ------------------------------------------------------------------
@@ -13,4 +9,3 @@ def contrast(v, light):
     if contrast_val != 0.0:
         v = contrast_factor * (v - 127.5) + 127.5
     return v
-# End contrast

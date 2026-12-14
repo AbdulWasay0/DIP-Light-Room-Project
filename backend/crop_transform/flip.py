@@ -1,8 +1,6 @@
-# PixelStudio | Crop Transform / Flip
 from PIL import Image
 
 # ------------------------------------------------------------------
-# Start flip
 # Mirror horizontal and vertical axes independently.
 # ------------------------------------------------------------------
 def flip(img, transform):
@@ -12,4 +10,3 @@ def flip(img, transform):
     if transform.get("flipV"):
         img = img.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
     return img
-# End flip

@@ -1,9 +1,7 @@
-# PixelStudio | Color / Color Grading
 import numpy as np
 from color.conversions import _hsl_single_to_rgb
 
 # ------------------------------------------------------------------
-# Start color_grading
 # Blend three grading wheels with luminance weights.
 # ------------------------------------------------------------------
 def color_grading(r, g, b, grading):
@@ -39,4 +37,3 @@ def color_grading(r, g, b, grading):
         g = np.clip(g + (gs[1] - 128.0) * s_str + (gm[1] - 128.0) * m_str + (gh[1] - 128.0) * h_str + l_off, 0.0, 255.0)
         b = np.clip(b + (gs[2] - 128.0) * s_str + (gm[2] - 128.0) * m_str + (gh[2] - 128.0) * h_str + l_off, 0.0, 255.0)
     return r, g, b
-# End color_grading

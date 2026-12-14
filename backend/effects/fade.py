@@ -1,4 +1,3 @@
-# PixelStudio | Effects / Fade
 import numpy as np
 
 # ------------------------------------------------------------------
@@ -13,4 +12,3 @@ def apply_fade(rgb_f, effects):
         compress = 1.0 - fade * 0.16
         rgb_f = rgb_f * compress + lift
     return rgb_f
-# End apply_fade

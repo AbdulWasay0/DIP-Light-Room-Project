@@ -1,9 +1,7 @@
-# Crop & Transform and Export | Compute pixel dimensions without rendering a full image.
 import math
 
 
 # ------------------------------------------------------------------
-# Start dimensions
 # Use source width, height and transform to return rotated, cropped and output
 # sizes.
 # ------------------------------------------------------------------
@@ -16,11 +14,9 @@ def dimensions(width, height, transform):
     h = max(1, math.floor(height * crop.get("h", 1) + 0.5))
     return dict(rotatedW=width, rotatedH=height, croppedW=w, croppedH=h,
                 outW=transform.get("resizeW") or w, outH=transform.get("resizeH") or h)
-# End dimensions
 
 
 # ------------------------------------------------------------------
-# Start change_size
 # Respect the cropped aspect ratio when the padlock is active.
 # ------------------------------------------------------------------
 def change_size(dims, transform, axis, value):
@@ -32,11 +28,9 @@ def change_size(dims, transform, axis, value):
         other = "H" if axis == "W" else "W"
         patch["resize" + other] = max(16, math.floor(size * (h / w if axis == "W" else w / h) + 0.5))
     return patch
-# End change_size
 
 
 # ------------------------------------------------------------------
-# Start aspect_crop
 # Convert the selected ratio key into a centered crop patch for the rotated
 # dims.
 # ------------------------------------------------------------------
@@ -52,4 +46,3 @@ def aspect_crop(dims, transform, key):
     target = ratio * dims["rotatedH"] / dims["rotatedW"]
     w, h = min(0.85, 0.85 * target), min(0.85, 0.85 / target)
     return dict(aspectRatio=key, crop=dict(x=(1-w)/2, y=(1-h)/2, w=w, h=h))
-# End aspect_crop

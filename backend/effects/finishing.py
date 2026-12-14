@@ -1,4 +1,3 @@
-# PixelStudio | Effects / Finishing
 import numpy as np
 from pixels import clamp255
 from effects.invert import apply_invert
@@ -25,4 +24,3 @@ def apply_post_effects(rgba: np.ndarray, effects: dict) -> np.ndarray:
 
     out[..., :3] = clamp255(rgb_f)
     return out
-# End apply_post_effects
