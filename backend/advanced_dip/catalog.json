@@ -1,0 +1,879 @@
+[
+  {
+    "type": "negative",
+    "category": "Intensity Transformations",
+    "name": "Image Negative",
+    "imageMode": "Color (RGB) or Grayscale",
+    "purpose": "Inverts intensity levels to enhance white or gray detail embedded in dark regions.",
+    "formula": "s = (L - 1) - r,  where L = 256 for 8-bit images",
+    "defaultParams": {},
+    "paramControls": [],
+    "applications": "Medical X-ray analysis, photographic film inversion, dark-region inspection.",
+    "implementation": "Maps each 8-bit channel value r to 255 - r in O(W*H) time while preserving alpha."
+  },
+  {
+    "type": "log",
+    "category": "Intensity Transformations",
+    "name": "Logarithmic Transformation",
+    "imageMode": "Color (RGB) or Grayscale",
+    "purpose": "Expands dark pixel values while compressing bright high-intensity values.",
+    "formula": "s = c · log(1 + r),  c = (255 / log(256)) · scale",
+    "defaultParams": {
+      "cScale": 1
+    },
+    "paramControls": [
+      {
+        "key": "cScale",
+        "label": "Scale c",
+        "min": 0.3,
+        "max": 2,
+        "step": 0.05
+      }
+    ],
+    "applications": "Fourier spectrum visualization, high-dynamic-range compression, shadow detail recovery.",
+    "implementation": "Precomputes a 256-entry lookup table using natural logarithm and applies it per channel."
+  },
+  {
+    "type": "gamma",
+    "category": "Intensity Transformations",
+    "name": "Gamma (Power-Law) Transformation",
+    "imageMode": "Color (RGB) or Grayscale",
+    "purpose": "Applies nonlinear power-law tonal mapping; γ < 1 brightens, γ > 1 darkens.",
+    "formula": "s = 255 · c · (r / 255)^γ",
+    "defaultParams": {
+      "gamma": 1,
+      "c": 1
+    },
+    "paramControls": [
+      {
+        "key": "gamma",
+        "label": "Gamma (γ)",
+        "min": 0.1,
+        "max": 4,
+        "step": 0.05
+      },
+      {
+        "key": "c",
+        "label": "Gain (c)",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.05
+      }
+    ],
+    "applications": "Display calibration, washed-out image correction, contrast enhancement.",
+    "implementation": "Builds a normalized power-law 256-entry LUT and transforms RGB channels."
+  },
+  {
+    "type": "threshold",
+    "category": "Intensity Transformations",
+    "name": "Binary Thresholding",
+    "imageMode": "Grayscale / Binary Output",
+    "purpose": "Segments an image into foreground (255) and background (0) using a luminance threshold.",
+    "formula": "s = 255 if Y(x,y) ≥ T else 0",
+    "defaultParams": {
+      "threshold": 128,
+      "useOtsu": false
+    },
+    "paramControls": [
+      {
+        "key": "useOtsu",
+        "label": "Otsu Auto Threshold",
+        "type": "boolean"
+      },
+      {
+        "key": "threshold",
+        "label": "Threshold T",
+        "min": 0,
+        "max": 255,
+        "step": 1
+      }
+    ],
+    "applications": "Document OCR binarization, object segmentation, mask generation.",
+    "implementation": "Converts to Rec.709 luminance; optionally computes Otsu's between-class variance maximizer."
+  },
+  {
+    "type": "contrast-stretch",
+    "category": "Intensity Transformations",
+    "name": "Contrast Stretching",
+    "imageMode": "Color (RGB) or Grayscale",
+    "purpose": "Expands the dynamic range of intensity values to span the full [0, 255] interval.",
+    "formula": "s = ((r - r_min) / (r_max - r_min)) · 255",
+    "defaultParams": {
+      "lowPercentile": 1,
+      "highPercentile": 99
+    },
+    "paramControls": [
+      {
+        "key": "lowPercentile",
+        "label": "Low Clip %",
+        "min": 0,
+        "max": 15,
+        "step": 0.5
+      },
+      {
+        "key": "highPercentile",
+        "label": "High Clip %",
+        "min": 85,
+        "max": 100,
+        "step": 0.5
+      }
+    ],
+    "applications": "Low-contrast satellite imagery, foggy/underexposed photo normalization.",
+    "implementation": "Finds r_min and r_max from luminance histogram percentiles and linearly rescales RGB."
+  },
+  {
+    "type": "grayscale",
+    "category": "Intensity Transformations",
+    "name": "Grayscale Conversion",
+    "imageMode": "Color -> Grayscale",
+    "purpose": "Converts RGB color image into a single-channel luminance representation.",
+    "formula": "Y = 0.2126·R + 0.7152·G + 0.0722·B (ITU-R BT.709)",
+    "defaultParams": {},
+    "paramControls": [],
+    "applications": "Preprocessing for edge detection, morphology, and monochrome photography.",
+    "implementation": "Computes weighted Rec.709 luminance per pixel and assigns Y to R, G, B."
+  },
+  {
+    "type": "hist-eq",
+    "category": "Histogram Processing",
+    "name": "Histogram Equalization",
+    "imageMode": "Luminance (Color-Preserving) or Grayscale",
+    "purpose": "Redistributes pixel intensities to approximate a uniform histogram via the CDF.",
+    "formula": "s_k = round(((CDF(k) - CDF_min) / (N - CDF_min)) · 255)",
+    "defaultParams": {
+      "grayscaleOnly": false
+    },
+    "paramControls": [
+      {
+        "key": "grayscaleOnly",
+        "label": "Grayscale Output",
+        "type": "boolean"
+      }
+    ],
+    "applications": "Medical imaging, low-light enhancement, global contrast normalization.",
+    "implementation": "Computes 256-bin luminance CDF and scales RGB ratios (or outputs grayscale) without hue shift."
+  },
+  {
+    "type": "clahe",
+    "category": "Histogram Processing",
+    "name": "CLAHE (Contrast Limited Adaptive HE)",
+    "imageMode": "Luminance (Color-Preserving)",
+    "purpose": "Enhances local contrast in tiles while limiting noise amplification via histogram clipping.",
+    "formula": "Tile CDF with bin clip limit β = clipLimit · (N_tile / 256) + bilinear tile interpolation",
+    "defaultParams": {
+      "tileGrid": 8,
+      "clipLimit": 2.5
+    },
+    "paramControls": [
+      {
+        "key": "tileGrid",
+        "label": "Tile Grid (N×N)",
+        "min": 2,
+        "max": 16,
+        "step": 1
+      },
+      {
+        "key": "clipLimit",
+        "label": "Clip Limit",
+        "min": 1,
+        "max": 8,
+        "step": 0.2
+      }
+    ],
+    "applications": "Retinal imaging, underwater photography, shadow detail enhancement without noise blow-up.",
+    "implementation": "Divides image into N×N tiles, clips & redistributes each histogram, then bilinearly interpolates tile LUTs."
+  },
+  {
+    "type": "mean-filter",
+    "category": "Spatial Filtering",
+    "name": "Mean (Box) Filter",
+    "imageMode": "Color (RGB)",
+    "purpose": "Smooths image and reduces Gaussian/uniform noise by averaging local neighborhoods.",
+    "formula": "g(x,y) = (1 / k²) · Σ f(x+i, y+j)",
+    "defaultParams": {
+      "kernelSize": 3
+    },
+    "paramControls": [
+      {
+        "key": "kernelSize",
+        "label": "Kernel Size",
+        "min": 3,
+        "max": 9,
+        "step": 2
+      }
+    ],
+    "applications": "Basic noise smoothing, downsampling pre-filter.",
+    "implementation": "2D box convolution over k×k neighborhood with clamped boundary handling."
+  },
+  {
+    "type": "gaussian-filter",
+    "category": "Spatial Filtering",
+    "name": "Gaussian Filter",
+    "imageMode": "Color (RGB)",
+    "purpose": "Applies weighted low-pass smoothing that reduces high-frequency noise more naturally than box blur.",
+    "formula": "G(x,y) = (1 / 2πσ²) · exp(-(x² + y²) / 2σ²)",
+    "defaultParams": {
+      "sigma": 1.5
+    },
+    "paramControls": [
+      {
+        "key": "sigma",
+        "label": "Sigma (σ)",
+        "min": 0.3,
+        "max": 8,
+        "step": 0.1
+      }
+    ],
+    "applications": "Scale-space representation, pre-smoothing before edge detection, noise reduction.",
+    "implementation": "Separable 1D horizontal + vertical convolution for O(r) complexity per pixel."
+  },
+  {
+    "type": "median-filter",
+    "category": "Spatial Filtering",
+    "name": "Median Filter",
+    "imageMode": "Color (RGB)",
+    "purpose": "Nonlinear order-statistic filter that removes impulse (salt-and-pepper) noise while preserving edges.",
+    "formula": "g(x,y) = median{ f(x+i, y+j) | (i,j) ∈ W }",
+    "defaultParams": {
+      "kernelSize": 3
+    },
+    "paramControls": [
+      {
+        "key": "kernelSize",
+        "label": "Kernel Size (3 or 5)",
+        "min": 3,
+        "max": 5,
+        "step": 2
+      }
+    ],
+    "applications": "Salt-and-pepper noise removal, impulse artifact cleanup.",
+    "implementation": "Collects k×k neighborhood per channel, sorts values, and selects the middle element."
+  },
+  {
+    "type": "bilateral-filter",
+    "category": "Spatial Filtering",
+    "name": "Bilateral Filter",
+    "imageMode": "Color (RGB)",
+    "purpose": "Edge-preserving smoothing filter combining spatial proximity and intensity similarity.",
+    "formula": "w(p,q) = exp(-||p-q||² / 2σ_s²) · exp(-||I(p)-I(q)||² / 2σ_r²)",
+    "defaultParams": {
+      "sigmaSpace": 2.5,
+      "sigmaColor": 35
+    },
+    "paramControls": [
+      {
+        "key": "sigmaSpace",
+        "label": "Spatial σ_s",
+        "min": 1,
+        "max": 5,
+        "step": 0.5
+      },
+      {
+        "key": "sigmaColor",
+        "label": "Range σ_r",
+        "min": 5,
+        "max": 100,
+        "step": 5
+      }
+    ],
+    "applications": "Skin smoothing, tone-mapping base layer, noise reduction without edge blurring.",
+    "implementation": "Computes joint spatial Gaussian and Euclidean RGB range weights in local window."
+  },
+  {
+    "type": "min-filter",
+    "category": "Spatial Filtering",
+    "name": "Minimum Filter",
+    "imageMode": "Color (RGB)",
+    "purpose": "Replaces each pixel with the darkest value in its neighborhood (removes bright salt noise).",
+    "formula": "g(x,y) = min{ f(x+i, y+j) }",
+    "defaultParams": {
+      "kernelSize": 3
+    },
+    "paramControls": [
+      {
+        "key": "kernelSize",
+        "label": "Kernel Size",
+        "min": 3,
+        "max": 7,
+        "step": 2
+      }
+    ],
+    "applications": "Salt noise removal, dark-channel estimation, shrinking bright regions.",
+    "implementation": "Channel-wise sliding window minimum over k×k neighborhood."
+  },
+  {
+    "type": "max-filter",
+    "category": "Spatial Filtering",
+    "name": "Maximum Filter",
+    "imageMode": "Color (RGB)",
+    "purpose": "Replaces each pixel with the brightest value in its neighborhood (removes dark pepper noise).",
+    "formula": "g(x,y) = max{ f(x+i, y+j) }",
+    "defaultParams": {
+      "kernelSize": 3
+    },
+    "paramControls": [
+      {
+        "key": "kernelSize",
+        "label": "Kernel Size",
+        "min": 3,
+        "max": 7,
+        "step": 2
+      }
+    ],
+    "applications": "Pepper noise removal, expanding bright features.",
+    "implementation": "Channel-wise sliding window maximum over k×k neighborhood."
+  },
+  {
+    "type": "laplacian-filter",
+    "category": "Spatial Filtering",
+    "name": "Laplacian Sharpening Filter",
+    "imageMode": "Color (RGB)",
+    "purpose": "Enhances fine edges by subtracting the second-order spatial derivative (Laplacian) from the image.",
+    "formula": "g = f - c · ∇²f,  where ∇²f = f(x+1,y)+f(x-1,y)+f(x,y+1)+f(x,y-1)-4f(x,y)",
+    "defaultParams": {
+      "strength": 100,
+      "diagonal": false
+    },
+    "paramControls": [
+      {
+        "key": "strength",
+        "label": "Strength %",
+        "min": 0,
+        "max": 200,
+        "step": 5
+      },
+      {
+        "key": "diagonal",
+        "label": "8-Connected Kernel",
+        "type": "boolean"
+      }
+    ],
+    "applications": "Isotropic edge sharpening, microscopy detail enhancement.",
+    "implementation": "Computes discrete 4-connected or 8-connected Laplacian and subtracts weighted response."
+  },
+  {
+    "type": "unsharp-mask",
+    "category": "Spatial Filtering",
+    "name": "Unsharp Masking",
+    "imageMode": "Color (RGB)",
+    "purpose": "Sharpens edges by adding a scaled high-pass mask (original minus Gaussian-blurred) above a threshold.",
+    "formula": "g = f + k · (f - G_σ * f)  when |f - G_σ * f| ≥ T",
+    "defaultParams": {
+      "amount": 100,
+      "radius": 1.5,
+      "threshold": 0
+    },
+    "paramControls": [
+      {
+        "key": "amount",
+        "label": "Amount %",
+        "min": 0,
+        "max": 250,
+        "step": 5
+      },
+      {
+        "key": "radius",
+        "label": "Radius (σ)",
+        "min": 0.5,
+        "max": 5,
+        "step": 0.1
+      },
+      {
+        "key": "threshold",
+        "label": "Threshold",
+        "min": 0,
+        "max": 50,
+        "step": 1
+      }
+    ],
+    "applications": "Print sharpening, photographic detail enhancement.",
+    "implementation": "Uses separable Gaussian blur to form the unsharp mask and applies thresholded boost."
+  },
+  {
+    "type": "sobel",
+    "category": "Edge Detection",
+    "name": "Sobel Edge Detection",
+    "imageMode": "Grayscale Output (computed on Luminance)",
+    "purpose": "Detects horizontal and vertical edges using 3×3 gradient kernels with central smoothing weight 2.",
+    "formula": "|∇f| = √(G_x² + G_y²),  G_x = [-1 0 1; -2 0 2; -1 0 1] * f",
+    "defaultParams": {},
+    "paramControls": [],
+    "applications": "Contour extraction, lane detection, feature descriptors (HOG).",
+    "implementation": "Computes G_x and G_y on Rec.709 luminance and outputs gradient magnitude."
+  },
+  {
+    "type": "prewitt",
+    "category": "Edge Detection",
+    "name": "Prewitt Edge Detection",
+    "imageMode": "Grayscale Output (computed on Luminance)",
+    "purpose": "Detects edges using uniform 3×3 derivative masks without central weighting.",
+    "formula": "|∇f| = √(G_x² + G_y²),  G_x = [-1 0 1; -1 0 1; -1 0 1] * f",
+    "defaultParams": {},
+    "paramControls": [],
+    "applications": "Edge orientation estimation, fast gradient computation.",
+    "implementation": "Applies 3×3 Prewitt kernels on luminance and outputs Euclidean magnitude."
+  },
+  {
+    "type": "roberts",
+    "category": "Edge Detection",
+    "name": "Roberts Cross Edge Detection",
+    "imageMode": "Grayscale Output (computed on Luminance)",
+    "purpose": "Fast 2×2 diagonal difference operator sensitive to high-frequency diagonal edges.",
+    "formula": "G_x = f(x,y) - f(x+1,y+1),  G_y = f(x+1,y) - f(x,y+1)",
+    "defaultParams": {},
+    "paramControls": [],
+    "applications": "Low-latency hardware edge detection, fine texture edge mapping.",
+    "implementation": "Computes 2×2 cross differences on luminance and scales magnitude."
+  },
+  {
+    "type": "laplacian-edge",
+    "category": "Edge Detection",
+    "name": "Laplacian Edge Detection",
+    "imageMode": "Grayscale Output (computed on Luminance)",
+    "purpose": "Isotropic second-order derivative edge detector highlighting rapid intensity transitions.",
+    "formula": "|∇²f| = |f(x+1,y) + f(x-1,y) + f(x,y+1) + f(x,y-1) - 4f(x,y)|",
+    "defaultParams": {},
+    "paramControls": [],
+    "applications": "Omnidirectional edge response, blob/corner localization.",
+    "implementation": "Evaluates 4-neighbor discrete Laplacian magnitude on luminance."
+  },
+  {
+    "type": "canny",
+    "category": "Edge Detection",
+    "name": "Canny Edge Detection",
+    "imageMode": "Binary Edge Map (computed on Luminance)",
+    "purpose": "Multi-stage optimal edge detector producing thin, connected single-pixel-wide edges.",
+    "formula": "Gaussian(σ) -> Sobel |∇f|, θ -> Non-Max Suppression -> Hysteresis (T_low, T_high)",
+    "defaultParams": {
+      "sigma": 1.2,
+      "lowThreshold": 40,
+      "highThreshold": 110
+    },
+    "paramControls": [
+      {
+        "key": "sigma",
+        "label": "Gaussian σ",
+        "min": 0.5,
+        "max": 3,
+        "step": 0.1
+      },
+      {
+        "key": "lowThreshold",
+        "label": "Low Threshold",
+        "min": 5,
+        "max": 180,
+        "step": 5
+      },
+      {
+        "key": "highThreshold",
+        "label": "High Threshold",
+        "min": 20,
+        "max": 255,
+        "step": 5
+      }
+    ],
+    "applications": "Computer vision pipelines, object boundary extraction, medical segmentation.",
+    "implementation": "Full 5-stage pipeline: Gaussian smoothing, Sobel gradient, 4-direction NMS, double thresholding, and stack-based hysteresis."
+  },
+  {
+    "type": "erosion",
+    "category": "Morphological Operations",
+    "name": "Erosion",
+    "imageMode": "Grayscale or Binary (Otsu)",
+    "purpose": "Shrinks bright foreground regions and removes small bright specks using a structuring element.",
+    "formula": "(f ⊖ B)(x,y) = min_{(i,j)∈B} f(x+i, y+j)",
+    "defaultParams": {
+      "kernelSize": 3,
+      "shape": "square",
+      "iterations": 1,
+      "binaryMode": false
+    },
+    "paramControls": [
+      {
+        "key": "binaryMode",
+        "label": "Binary (Otsu)",
+        "type": "boolean"
+      },
+      {
+        "key": "shape",
+        "label": "Structuring Element",
+        "type": "select",
+        "options": [
+          "square",
+          "cross",
+          "disk"
+        ]
+      },
+      {
+        "key": "kernelSize",
+        "label": "Kernel Size",
+        "min": 3,
+        "max": 9,
+        "step": 2
+      },
+      {
+        "key": "iterations",
+        "label": "Iterations",
+        "min": 1,
+        "max": 5,
+        "step": 1
+      }
+    ],
+    "applications": "Separating touching objects, noise speck removal, boundary extraction.",
+    "implementation": "Computes local minimum over the chosen structuring element (square, cross, or disk)."
+  },
+  {
+    "type": "dilation",
+    "category": "Morphological Operations",
+    "name": "Dilation",
+    "imageMode": "Grayscale or Binary (Otsu)",
+    "purpose": "Expands bright foreground regions and bridges small dark gaps or broken strokes.",
+    "formula": "(f ⊕ B)(x,y) = max_{(i,j)∈B} f(x+i, y+j)",
+    "defaultParams": {
+      "kernelSize": 3,
+      "shape": "square",
+      "iterations": 1,
+      "binaryMode": false
+    },
+    "paramControls": [
+      {
+        "key": "binaryMode",
+        "label": "Binary (Otsu)",
+        "type": "boolean"
+      },
+      {
+        "key": "shape",
+        "label": "Structuring Element",
+        "type": "select",
+        "options": [
+          "square",
+          "cross",
+          "disk"
+        ]
+      },
+      {
+        "key": "kernelSize",
+        "label": "Kernel Size",
+        "min": 3,
+        "max": 9,
+        "step": 2
+      },
+      {
+        "key": "iterations",
+        "label": "Iterations",
+        "min": 1,
+        "max": 5,
+        "step": 1
+      }
+    ],
+    "applications": "Gap filling in OCR, thickening edges, foreground region growing.",
+    "implementation": "Computes local maximum over the chosen structuring element."
+  },
+  {
+    "type": "opening",
+    "category": "Morphological Operations",
+    "name": "Opening (Erosion → Dilation)",
+    "imageMode": "Grayscale or Binary (Otsu)",
+    "purpose": "Removes small bright objects/noise while preserving the overall size of larger bright regions.",
+    "formula": "f ∘ B = (f ⊖ B) ⊕ B",
+    "defaultParams": {
+      "kernelSize": 3,
+      "shape": "square",
+      "iterations": 1,
+      "binaryMode": false
+    },
+    "paramControls": [
+      {
+        "key": "binaryMode",
+        "label": "Binary (Otsu)",
+        "type": "boolean"
+      },
+      {
+        "key": "shape",
+        "label": "Structuring Element",
+        "type": "select",
+        "options": [
+          "square",
+          "cross",
+          "disk"
+        ]
+      },
+      {
+        "key": "kernelSize",
+        "label": "Kernel Size",
+        "min": 3,
+        "max": 9,
+        "step": 2
+      },
+      {
+        "key": "iterations",
+        "label": "Iterations",
+        "min": 1,
+        "max": 5,
+        "step": 1
+      }
+    ],
+    "applications": "Eliminating salt noise and thin protrusions, cell counting preprocessing.",
+    "implementation": "Applies N iterations of Erosion followed by N iterations of Dilation."
+  },
+  {
+    "type": "closing",
+    "category": "Morphological Operations",
+    "name": "Closing (Dilation → Erosion)",
+    "imageMode": "Grayscale or Binary (Otsu)",
+    "purpose": "Fills small dark holes and narrow breaks while preserving overall foreground shape.",
+    "formula": "f • B = (f ⊕ B) ⊖ B",
+    "defaultParams": {
+      "kernelSize": 3,
+      "shape": "square",
+      "iterations": 1,
+      "binaryMode": false
+    },
+    "paramControls": [
+      {
+        "key": "binaryMode",
+        "label": "Binary (Otsu)",
+        "type": "boolean"
+      },
+      {
+        "key": "shape",
+        "label": "Structuring Element",
+        "type": "select",
+        "options": [
+          "square",
+          "cross",
+          "disk"
+        ]
+      },
+      {
+        "key": "kernelSize",
+        "label": "Kernel Size",
+        "min": 3,
+        "max": 9,
+        "step": 2
+      },
+      {
+        "key": "iterations",
+        "label": "Iterations",
+        "min": 1,
+        "max": 5,
+        "step": 1
+      }
+    ],
+    "applications": "Hole filling in binary masks, smoothing contour concavities.",
+    "implementation": "Applies N iterations of Dilation followed by N iterations of Erosion."
+  },
+  {
+    "type": "morph-gradient",
+    "category": "Morphological Operations",
+    "name": "Morphological Gradient",
+    "imageMode": "Grayscale or Binary (Otsu)",
+    "purpose": "Highlights object boundaries by taking the difference between dilation and erosion.",
+    "formula": "∇_M f = (f ⊕ B) - (f ⊖ B)",
+    "defaultParams": {
+      "kernelSize": 3,
+      "shape": "square",
+      "iterations": 1,
+      "binaryMode": false
+    },
+    "paramControls": [
+      {
+        "key": "binaryMode",
+        "label": "Binary (Otsu)",
+        "type": "boolean"
+      },
+      {
+        "key": "shape",
+        "label": "Structuring Element",
+        "type": "select",
+        "options": [
+          "square",
+          "cross",
+          "disk"
+        ]
+      },
+      {
+        "key": "kernelSize",
+        "label": "Kernel Size",
+        "min": 3,
+        "max": 9,
+        "step": 2
+      },
+      {
+        "key": "iterations",
+        "label": "Iterations",
+        "min": 1,
+        "max": 5,
+        "step": 1
+      }
+    ],
+    "applications": "Morphological edge/outline extraction.",
+    "implementation": "Subtracts eroded luminance buffer from dilated luminance buffer."
+  },
+  {
+    "type": "noise-gaussian",
+    "category": "Noise Simulation",
+    "name": "Gaussian Noise",
+    "imageMode": "Color (RGB)",
+    "purpose": "Adds zero-mean (or shifted) normally distributed sensor noise for filter benchmarking.",
+    "formula": "I'(x,y) = I(x,y) + η,  η ~ N(μ, σ²)",
+    "defaultParams": {
+      "mean": 0,
+      "variance": 400,
+      "intensity": 100,
+      "seed": 42
+    },
+    "paramControls": [
+      {
+        "key": "mean",
+        "label": "Mean (μ)",
+        "min": -50,
+        "max": 50,
+        "step": 1
+      },
+      {
+        "key": "variance",
+        "label": "Variance (σ²)",
+        "min": 10,
+        "max": 2500,
+        "step": 10
+      },
+      {
+        "key": "intensity",
+        "label": "Intensity %",
+        "min": 10,
+        "max": 200,
+        "step": 5
+      },
+      {
+        "key": "seed",
+        "label": "Random Seed",
+        "min": 1,
+        "max": 9999,
+        "step": 1
+      }
+    ],
+    "applications": "Testing Gaussian, Mean, and Bilateral denoising filters.",
+    "implementation": "Uses seeded Mulberry32 PRNG + Box-Muller transform for reproducible N(μ, σ²) samples."
+  },
+  {
+    "type": "noise-salt-pepper",
+    "category": "Noise Simulation",
+    "name": "Salt-and-Pepper (Impulse) Noise",
+    "imageMode": "Color (RGB)",
+    "purpose": "Randomly corrupts pixels to pure black (0) or pure white (255) at a given density.",
+    "formula": "P(I'=0) = d/2,  P(I'=255) = d/2",
+    "defaultParams": {
+      "density": 5,
+      "seed": 42
+    },
+    "paramControls": [
+      {
+        "key": "density",
+        "label": "Noise Density %",
+        "min": 1,
+        "max": 40,
+        "step": 1
+      },
+      {
+        "key": "seed",
+        "label": "Random Seed",
+        "min": 1,
+        "max": 9999,
+        "step": 1
+      }
+    ],
+    "applications": "Demonstrating why Median filtering outperforms Mean/Gaussian filtering on impulse noise.",
+    "implementation": "Seeded uniform draw per pixel sets pixel to 0 or 255 with probability d."
+  },
+  {
+    "type": "noise-speckle",
+    "category": "Noise Simulation",
+    "name": "Speckle (Multiplicative) Noise",
+    "imageMode": "Color (RGB)",
+    "purpose": "Simulates signal-dependent multiplicative noise common in coherent radar and ultrasound.",
+    "formula": "I'(x,y) = I(x,y) · (1 + η),  η ~ N(0, σ²)",
+    "defaultParams": {
+      "variance": 15,
+      "seed": 42
+    },
+    "paramControls": [
+      {
+        "key": "variance",
+        "label": "Variance %",
+        "min": 1,
+        "max": 60,
+        "step": 1
+      },
+      {
+        "key": "seed",
+        "label": "Random Seed",
+        "min": 1,
+        "max": 9999,
+        "step": 1
+      }
+    ],
+    "applications": "SAR radar and medical ultrasound image simulation.",
+    "implementation": "Multiplies each pixel by (1 + Gaussian sample) using a seeded Box-Muller generator."
+  },
+  {
+    "type": "noise-uniform",
+    "category": "Noise Simulation",
+    "name": "Uniform Noise",
+    "imageMode": "Color (RGB)",
+    "purpose": "Adds bounded uniformly distributed quantization/electronic noise in [-A, +A].",
+    "formula": "I'(x,y) = I(x,y) + U(-A, +A)",
+    "defaultParams": {
+      "intensity": 40,
+      "seed": 42
+    },
+    "paramControls": [
+      {
+        "key": "intensity",
+        "label": "Amplitude (A)",
+        "min": 5,
+        "max": 120,
+        "step": 5
+      },
+      {
+        "key": "seed",
+        "label": "Random Seed",
+        "min": 1,
+        "max": 9999,
+        "step": 1
+      }
+    ],
+    "applications": "Quantization error simulation and linear filter evaluation.",
+    "implementation": "Draws seeded uniform samples in [-A, +A] per channel."
+  },
+  {
+    "type": "noise-poisson",
+    "category": "Noise Simulation",
+    "name": "Poisson (Shot) Noise Approximation",
+    "imageMode": "Color (RGB)",
+    "purpose": "Simulates photon-counting shot noise whose variance scales with pixel intensity.",
+    "formula": "I' ≈ I + s · √I · N(0, 1)  (Gaussian approximation to Poisson(λ=I))",
+    "defaultParams": {
+      "intensity": 50,
+      "seed": 42
+    },
+    "paramControls": [
+      {
+        "key": "intensity",
+        "label": "Shot Strength",
+        "min": 10,
+        "max": 150,
+        "step": 5
+      },
+      {
+        "key": "seed",
+        "label": "Random Seed",
+        "min": 1,
+        "max": 9999,
+        "step": 1
+      }
+    ],
+    "applications": "Low-light camera sensor noise and astronomical/fluorescence microscopy simulation.",
+    "implementation": "Applies intensity-dependent standard deviation √I with seeded normal variates."
+  }
+]

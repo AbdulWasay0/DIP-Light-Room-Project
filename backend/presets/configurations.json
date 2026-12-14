@@ -1,0 +1,207 @@
+[
+  {
+    "id": "vivid-landscape",
+    "name": "Vivid Landscape",
+    "description": "Crisp contrast, vibrant sky & foliage, subtle dehaze",
+    "patch": {
+      "light": {
+        "contrast": 18,
+        "highlights": -25,
+        "shadows": 22,
+        "whites": 12
+      },
+      "color": {
+        "vibrance": 32,
+        "saturation": 12,
+        "temperature": 8
+      },
+      "effects": {
+        "clarity": 24,
+        "dehaze": 15,
+        "vignetteAmount": 15
+      }
+    }
+  },
+  {
+    "id": "moody-cinema",
+    "name": "Moody Cinema",
+    "description": "Teal-amber split toning, lifted blacks, cinematic fade",
+    "patch": {
+      "light": {
+        "exposure": -0.2,
+        "contrast": 20,
+        "highlights": -30,
+        "blacks": 15
+      },
+      "color": {
+        "saturation": -18,
+        "temperature": -10
+      },
+      "grading": {
+        "shadows": {
+          "h": 200,
+          "s": 35,
+          "l": -5
+        },
+        "midtones": {
+          "h": 0,
+          "s": 0,
+          "l": 0
+        },
+        "highlights": {
+          "h": 38,
+          "s": 28,
+          "l": 0
+        }
+      },
+      "effects": {
+        "fade": 22,
+        "vignetteAmount": 32,
+        "grainAmount": 18
+      }
+    }
+  },
+  {
+    "id": "classic-bw",
+    "name": "Classic B&W",
+    "description": "High-contrast monochrome with rich shadows and subtle grain",
+    "patch": {
+      "light": {
+        "contrast": 30,
+        "highlights": -15,
+        "shadows": 15,
+        "blacks": -12
+      },
+      "color": {
+        "grayscale": 100
+      },
+      "effects": {
+        "clarity": 20,
+        "grainAmount": 16,
+        "vignetteAmount": 20
+      }
+    }
+  },
+  {
+    "id": "warm-vintage",
+    "name": "Warm Vintage",
+    "description": "Golden warmth, gentle sepia tint, soft matte fade",
+    "patch": {
+      "light": {
+        "brightness": 5,
+        "contrast": -10,
+        "blacks": 10
+      },
+      "color": {
+        "temperature": 25,
+        "sepia": 24,
+        "saturation": -12
+      },
+      "effects": {
+        "fade": 28,
+        "grainAmount": 22,
+        "vignetteAmount": 25
+      }
+    }
+  },
+  {
+    "id": "high-key-portrait",
+    "name": "High-Key Portrait",
+    "description": "Bright, airy exposure with lifted shadows and soft skin clarity",
+    "patch": {
+      "light": {
+        "exposure": 0.45,
+        "shadows": 35,
+        "highlights": -15,
+        "gamma": 1.08
+      },
+      "color": {
+        "vibrance": 14,
+        "temperature": 6
+      },
+      "effects": {
+        "texture": -15,
+        "vignetteAmount": 10
+      }
+    }
+  },
+  {
+    "id": "crisp-detail",
+    "name": "Crisp Detail",
+    "description": "Enhanced micro-contrast, texture, and unsharp masking",
+    "patch": {
+      "light": {
+        "contrast": 15,
+        "clarity": 0
+      },
+      "effects": {
+        "texture": 35,
+        "clarity": 30,
+        "sharpening": 25
+      },
+      "detail": {
+        "unsharpAmount": 45,
+        "unsharpRadius": 1.2,
+        "unsharpThreshold": 4
+      }
+    }
+  },
+  {
+    "id": "cool-matte",
+    "name": "Cool Matte",
+    "description": "Cool Nordic tones with crushed highlights and faded blacks",
+    "patch": {
+      "light": {
+        "contrast": -8,
+        "highlights": -35,
+        "blacks": 20
+      },
+      "color": {
+        "temperature": -24,
+        "tint": -6,
+        "saturation": -15
+      },
+      "effects": {
+        "fade": 30,
+        "dehaze": 5
+      }
+    }
+  },
+  {
+    "id": "golden-hour",
+    "name": "Golden Hour",
+    "description": "Rich sunset warmth with glowing highlights",
+    "patch": {
+      "light": {
+        "exposure": 0.2,
+        "highlights": -20,
+        "shadows": 25
+      },
+      "color": {
+        "temperature": 36,
+        "tint": 10,
+        "vibrance": 25
+      },
+      "grading": {
+        "shadows": {
+          "h": 25,
+          "s": 18,
+          "l": 0
+        },
+        "midtones": {
+          "h": 42,
+          "s": 20,
+          "l": 0
+        },
+        "highlights": {
+          "h": 48,
+          "s": 30,
+          "l": 5
+        }
+      },
+      "effects": {
+        "vignetteAmount": 18
+      }
+    }
+  }
+]

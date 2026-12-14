@@ -1,0 +1,11 @@
+{
+  "name": "pixelstudio",
+  "private": true,
+  "scripts": {
+    "backend": ".\\.venv\\Scripts\\python.exe backend/main.py",
+    "start": "npm --prefix frontend start",
+    "build": "npm --prefix frontend run build",
+    "setup": "npm --prefix frontend ci",
+    "test": ".\\.venv\\Scripts\\python.exe -m unittest discover -s backend/tests -v"
+  }
+}

@@ -1,0 +1,37 @@
+# Photo Library | Validate the file, store its original pixels, return filmstrip metadata.
+import uuid
+import io
+import base64
+from PIL import Image
+from flask import abort
+from photo_library.load import load_image
+from photo_library.management import images
+
+
+# Start upload_image
+def upload_image(file):
+    # Decode file, retain the original and return its ID, dimensions and thumbnail.
+    if not file:
+        abort(400, description="Choose an image first.")
+    raw = file.read()
+    try:
+        pil_img = load_image(raw)
+    except (ValueError, OSError, Image.DecompressionBombError):
+        abort(400, description="Unable to decode this image.")
+    # Generate lightweight filmstrip thumbnail (max 160px)
+    thumb = pil_img.copy()
+    thumb.thumbnail((160, 160), Image.Resampling.LANCZOS)
+    if thumb.mode != "RGB":
+        thumb = thumb.convert("RGB")
+    t_buf = io.BytesIO()
+    thumb.save(t_buf, format="JPEG", quality=80)
+    thumb_url = "data:image/jpeg;base64," + base64.b64encode(t_buf.getvalue()).decode("ascii")
+
+    image_id = f"img_{uuid.uuid4().hex[:12]}"
+    images[image_id] = pil_img.convert("RGBA")
+    return {
+        "id": image_id, "name": file.filename or "untitled",
+        "format": file.content_type or "image/png", "size": len(raw),
+        "width": pil_img.width, "height": pil_img.height, "thumbnailUrl": thumb_url,
+    }
+# End upload_image

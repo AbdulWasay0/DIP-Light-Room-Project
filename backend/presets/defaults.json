@@ -1,0 +1,175 @@
+{
+  "light": {
+    "brightness": 0,
+    "exposure": 0,
+    "contrast": 0,
+    "highlights": 0,
+    "shadows": 0,
+    "whites": 0,
+    "blacks": 0,
+    "gamma": 1
+  },
+  "curve": {
+    "rgb": [
+      [
+        0,
+        0
+      ],
+      [
+        255,
+        255
+      ]
+    ],
+    "r": [
+      [
+        0,
+        0
+      ],
+      [
+        255,
+        255
+      ]
+    ],
+    "g": [
+      [
+        0,
+        0
+      ],
+      [
+        255,
+        255
+      ]
+    ],
+    "b": [
+      [
+        0,
+        0
+      ],
+      [
+        255,
+        255
+      ]
+    ]
+  },
+  "color": {
+    "saturation": 0,
+    "vibrance": 0,
+    "temperature": 0,
+    "tint": 0,
+    "hue": 0,
+    "grayscale": 0,
+    "sepia": 0,
+    "redChannel": 0,
+    "greenChannel": 0,
+    "blueChannel": 0
+  },
+  "hsl": {
+    "red": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+    },
+    "orange": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+    },
+    "yellow": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+    },
+    "green": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+    },
+    "aqua": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+    },
+    "blue": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+    },
+    "purple": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+    },
+    "magenta": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+    }
+  },
+  "grading": {
+    "shadows": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+    },
+    "midtones": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+    },
+    "highlights": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+    }
+  },
+  "effects": {
+    "gaussianBlur": 0,
+    "sharpening": 0,
+    "texture": 0,
+    "clarity": 0,
+    "dehaze": 0,
+    "vignetteAmount": 0,
+    "vignetteMidpoint": 50,
+    "vignetteFeather": 50,
+    "grainAmount": 0,
+    "grainSize": 2,
+    "grainRoughness": 50,
+    "lensBlur": 0,
+    "invert": false,
+    "fade": 0
+  },
+  "detail": {
+    "sharpenAmount": 0,
+    "sharpenRadius": 1,
+    "unsharpAmount": 0,
+    "unsharpRadius": 1.5,
+    "unsharpThreshold": 0,
+    "medianKernel": 0,
+    "gaussianNR": 0,
+    "luminanceNR": 0,
+    "colorNR": 0,
+    "bilateralStrength": 0,
+    "bilateralSigmaColor": 30,
+    "bilateralSigmaSpace": 2
+  },
+  "transform": {
+    "crop": {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1
+    },
+    "aspectRatio": "free",
+    "customRatioW": 4,
+    "customRatioH": 3,
+    "rotate90": 0,
+    "straighten": 0,
+    "flipH": false,
+    "flipV": false,
+    "resizeW": null,
+    "resizeH": null,
+    "lockAspect": true
+  },
+  "advancedOps": [],
+  "appliedPreset": null
+}
