@@ -1,9 +1,12 @@
 # PixelStudio | Advanced DIP / Bilateral Filter
-# Edge-preserving smoothing filter combining spatial proximity and intensity similarity.
 import numpy as np
 from detail.bilateral_filter import bilateral_filter_rgba
 
+# ------------------------------------------------------------------
 # Start bilateral_filter
+# Edge-preserving smoothing filter combining spatial proximity and intensity
+# similarity.
+# ------------------------------------------------------------------
 def bilateral_filter(out, settings):
     # w(p,q) = exp(-||p-q||² / 2σ_s²) · exp(-||I(p)-I(q)||² / 2σ_r²)
     # Inputs from the card: sigmaSpace, sigmaColor.

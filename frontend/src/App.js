@@ -67,6 +67,11 @@ const NAV_ITEMS = [
   { id: "history", label: "Editing History", Icon: IconHistory },
 ];
 
+/**---------------------------------------------------------------
+ * App()
+ * Coordinate the selected photo, edit history, preview requests and export
+ * controls.
+ *---------------------------------------------------------------*/
 export default function App() {
   const [images, setImages] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
@@ -109,6 +114,10 @@ export default function App() {
     [images, selectedId]
   );
 
+  /**---------------------------------------------------------------
+   * addToast()
+   * Show a temporary message about the result of an action.
+   *---------------------------------------------------------------*/
   const addToast = useCallback((message, type = "info") => {
     const id = `toast_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
     setToasts((prev) => [...prev, { id, message, type }]);
@@ -128,6 +137,10 @@ export default function App() {
   }, []);
 
   // File Upload Handler (single or multiple)
+  /**---------------------------------------------------------------
+   * handleFiles()
+   * Validate incoming files and add successful uploads to the gallery.
+   *---------------------------------------------------------------*/
   const handleFiles = useCallback(
     async (fileList, replaceTargetId = null) => {
       const files = Array.from(fileList || []);
@@ -179,6 +192,10 @@ export default function App() {
     [images, settings.maxFileSizeMB, addToast]
   );
 
+  /**---------------------------------------------------------------
+   * removeImage()
+   * Remove one photo and update the selection.
+   *---------------------------------------------------------------*/
   const removeImage = useCallback(
     (id) => {
       deleteImageOnBackend(id);
@@ -202,6 +219,10 @@ export default function App() {
     [selectedId, addToast]
   );
 
+  /**---------------------------------------------------------------
+   * clearLibrary()
+   * Clear the gallery and request removal of this browser's stored images.
+   *---------------------------------------------------------------*/
   const clearLibrary = useCallback(() => {
     clearImagesOnBackend();
     setImages([]);
@@ -211,6 +232,10 @@ export default function App() {
   }, [addToast]);
 
   // Update active image parameters (live preview without pushing history yet)
+  /**---------------------------------------------------------------
+   * updateSelectedParams()
+   * Apply new controls to the selected photo without changing the original.
+   *---------------------------------------------------------------*/
   const updateSelectedParams = useCallback(
     (nextParams) => {
       if (!selectedId) return;
@@ -224,6 +249,10 @@ export default function App() {
   );
 
   // Commit current params to per-image Undo/Redo history
+  /**---------------------------------------------------------------
+   * commitHistory()
+   * Save a labeled edit so the user can return to it later.
+   *---------------------------------------------------------------*/
   const commitHistory = useCallback(
     (label, explicitParams = null) => {
       if (!selectedId) return;
@@ -251,6 +280,10 @@ export default function App() {
     [selectedId]
   );
 
+  /**---------------------------------------------------------------
+   * handleUndo()
+   * Restore the previous set of adjustments.
+   *---------------------------------------------------------------*/
   const handleUndo = useCallback(() => {
     if (!selectedImage || selectedImage.historyIndex <= 0) return;
     const nextIdx = selectedImage.historyIndex - 1;
@@ -264,6 +297,10 @@ export default function App() {
     );
   }, [selectedImage]);
 
+  /**---------------------------------------------------------------
+   * handleRedo()
+   * Move forward to the next saved edit.
+   *---------------------------------------------------------------*/
   const handleRedo = useCallback(() => {
     if (
       !selectedImage ||
@@ -281,6 +318,10 @@ export default function App() {
     );
   }, [selectedImage]);
 
+  /**---------------------------------------------------------------
+   * handleJumpHistory()
+   * Restore the settings at a selected history entry.
+   *---------------------------------------------------------------*/
   const handleJumpHistory = useCallback(
     (idx) => {
       if (!selectedImage) return;
@@ -296,6 +337,10 @@ export default function App() {
     [selectedImage]
   );
 
+  /**---------------------------------------------------------------
+   * handleResetAll()
+   * Restore the default controls for the current image.
+   *---------------------------------------------------------------*/
   const handleResetAll = useCallback(() => {
     if (!selectedImage) return;
     const fresh = createDefaultParams();
@@ -304,6 +349,10 @@ export default function App() {
     addToast("All adjustments reset to original.");
   }, [selectedImage, updateSelectedParams, commitHistory, addToast]);
 
+  /**---------------------------------------------------------------
+   * handleApplyPreset()
+   * Apply the selected preset settings prepared by Python.
+   *---------------------------------------------------------------*/
   const handleApplyPreset = useCallback(
     (preset) => {
       if (!selectedImage) return;
@@ -317,6 +366,10 @@ export default function App() {
 
   // Keyboard shortcuts for Undo / Redo
   useEffect(() => {
+    /**---------------------------------------------------------------
+     * onKey()
+     * Map keyboard shortcuts to editor actions.
+     *---------------------------------------------------------------*/
     const onKey = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
         if (e.shiftKey) {
@@ -336,12 +389,20 @@ export default function App() {
   }, [handleUndo, handleRedo]);
 
   // Real-Time Non-Destructive Pipeline Rendering via Python Backend
+  /**---------------------------------------------------------------
+   * useEffect() - Live preview
+   * Delay preview requests during rapid edits and cancel outdated work.
+   *---------------------------------------------------------------*/
   useEffect(() => {
     if (!selectedImage) return;
     const controller = new AbortController();
     let cancelled = false;
     setIsProcessing(true);
 
+    /**---------------------------------------------------------------
+     * drawDataUrlToCanvas()
+     * Decode a preview URL and draw the result on the target canvas.
+     *---------------------------------------------------------------*/
     const drawDataUrlToCanvas = (dataUrl, canvasEl) =>
       new Promise((resolve) => {
         if (!dataUrl || !canvasEl) {
@@ -406,6 +467,10 @@ export default function App() {
   }, [selectedImage, settings.previewMaxDim, cropMode, compareMode, addToast]);
 
   // Compute fit-to-screen zoom percentage display
+  /**---------------------------------------------------------------
+   * computeDisplayZoomPct()
+   * Calculate the displayed zoom percentage for the current view.
+   *---------------------------------------------------------------*/
   const computeDisplayZoomPct = () => {
     if (!stageRef.current || !previewDims.width || !previewDims.height) return 100;
     if (zoomMode === "custom") return Math.round(zoomScale * 100);
@@ -416,29 +481,49 @@ export default function App() {
     return Math.round(fitScale * 100);
   };
 
+  /**---------------------------------------------------------------
+   * handleZoomIn()
+   * Increase the preview scale without resizing the exported image.
+   *---------------------------------------------------------------*/
   const handleZoomIn = () => {
     const base = zoomMode === "fit" ? computeDisplayZoomPct() / 100 : zoomScale;
     setZoomMode("custom");
     setZoomScale(Math.min(5, +(base * 1.25).toFixed(2)));
   };
 
+  /**---------------------------------------------------------------
+   * handleZoomOut()
+   * Reduce the preview scale.
+   *---------------------------------------------------------------*/
   const handleZoomOut = () => {
     const base = zoomMode === "fit" ? computeDisplayZoomPct() / 100 : zoomScale;
     setZoomMode("custom");
     setZoomScale(Math.max(0.1, +(base * 0.8).toFixed(2)));
   };
 
+  /**---------------------------------------------------------------
+   * handleFitScreen()
+   * Fit the preview inside the available space.
+   *---------------------------------------------------------------*/
   const handleFitScreen = () => {
     setZoomMode("fit");
     setPan({ x: 0, y: 0 });
   };
 
+  /**---------------------------------------------------------------
+   * handleActualSize()
+   * Show the image at 100 percent zoom.
+   *---------------------------------------------------------------*/
   const handleActualSize = () => {
     setZoomMode("custom");
     setZoomScale(1);
     setPan({ x: 0, y: 0 });
   };
 
+  /**---------------------------------------------------------------
+   * handleFullscreen()
+   * Toggle the fullscreen view.
+   *---------------------------------------------------------------*/
   const handleFullscreen = () => {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch(() => {});
@@ -448,6 +533,10 @@ export default function App() {
   };
 
   // Full-resolution export handler via Python Backend
+  /**---------------------------------------------------------------
+   * handleExport()
+   * Request the processed file from Flask and start the browser download.
+   *---------------------------------------------------------------*/
   const handleExport = async ({ filename, format, quality }) => {
     if (!selectedImage) return;
     try {
@@ -485,6 +574,10 @@ export default function App() {
     return found ? found.ratio : null;
   }, [selectedImage]);
 
+  /**---------------------------------------------------------------
+   * renderRightPanelContent()
+   * Display the tools for the active sidebar page.
+   *---------------------------------------------------------------*/
   const renderRightPanelContent = () => {
     if (!selectedImage) {
       return (

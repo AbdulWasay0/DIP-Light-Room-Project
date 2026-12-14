@@ -1,12 +1,15 @@
 # PixelStudio | Advanced DIP / Threshold
-# Segments an image into foreground (255) and background (0) using a luminance threshold.
 import numpy as np
 from pixels import clamp255
 from advanced_dip.shared import _to_luminance
 from advanced_dip.shared import _write_gray_to_rgba
 from advanced_dip.otsu import _otsu_threshold
 
+# ------------------------------------------------------------------
 # Start threshold
+# Segments an image into foreground (255) and background (0) using a luminance
+# threshold.
+# ------------------------------------------------------------------
 def threshold(out, settings):
     # s = 255 if Y(x,y) ≥ T else 0
     # Inputs from the card: useOtsu, threshold.

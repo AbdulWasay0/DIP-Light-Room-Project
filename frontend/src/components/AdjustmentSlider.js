@@ -1,6 +1,10 @@
 import React from "react";
 import { IconReset } from "./Icons";
 
+/**---------------------------------------------------------------
+ * AdjustmentSlider()
+ * Keep a slider and its numeric input connected to the same adjustment.
+ *---------------------------------------------------------------*/
 export default function AdjustmentSlider({
   label,
   value,
@@ -15,10 +19,18 @@ export default function AdjustmentSlider({
 }) {
   const isModified = Math.abs(value - defaultValue) > 0.0001;
 
+  /**---------------------------------------------------------------
+   * handleRange()
+   * Pass the dragged slider value to the parent control.
+   *---------------------------------------------------------------*/
   const handleRange = (e) => {
     onChange(parseFloat(e.target.value));
   };
 
+  /**---------------------------------------------------------------
+   * handleNumber()
+   * Read the typed adjustment and enforce its allowed range.
+   *---------------------------------------------------------------*/
   const handleNumber = (e) => {
     const parsed = parseFloat(e.target.value);
     if (!Number.isNaN(parsed)) {
@@ -28,6 +40,10 @@ export default function AdjustmentSlider({
     }
   };
 
+  /**---------------------------------------------------------------
+   * handleReset()
+   * Restore this adjustment to its default value.
+   *---------------------------------------------------------------*/
   const handleReset = () => {
     onChange(defaultValue);
     if (onCommit) onCommit(defaultValue);

@@ -1,10 +1,12 @@
 # PixelStudio | Advanced DIP / Logarithmic
-# Expands dark pixel values while compressing bright high-intensity values.
 import numpy as np
 import math
 from pixels import clamp255
 
+# ------------------------------------------------------------------
 # Start logarithmic
+# Expands dark pixel values while compressing bright high-intensity values.
+# ------------------------------------------------------------------
 def logarithmic(out, settings):
     # s = c · log(1 + r),  c = (255 / log(256)) · scale
     # Inputs from the card: cScale.

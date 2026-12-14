@@ -8,9 +8,11 @@ from photo_library.load import load_image
 from photo_library.management import store_image
 
 
+# ------------------------------------------------------------------
 # Start upload_image
+# Decode file, retain the original and return its ID, dimensions and thumbnail.
+# ------------------------------------------------------------------
 def upload_image(file):
-    # Decode file, retain the original and return its ID, dimensions and thumbnail.
     if not file:
         abort(400, description="Choose an image first.")
     raw = file.read()

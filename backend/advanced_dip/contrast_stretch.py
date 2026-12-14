@@ -1,10 +1,13 @@
 # PixelStudio | Advanced DIP / Contrast Stretch
-# Expands the dynamic range of intensity values to span the full [0, 255] interval.
 import numpy as np
 from pixels import clamp255
 from advanced_dip.shared import _to_luminance
 
+# ------------------------------------------------------------------
 # Start contrast_stretch
+# Expands the dynamic range of intensity values to span the full [0, 255]
+# interval.
+# ------------------------------------------------------------------
 def contrast_stretch(out, settings):
     # s = ((r - r_min) / (r_max - r_min)) · 255
     # Inputs from the card: lowPercentile, highPercentile.

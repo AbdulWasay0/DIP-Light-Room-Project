@@ -3,6 +3,10 @@ import CollapsibleSection from "../../components/CollapsibleSection";
 import { IconTrash, IconUpload } from "../../components/Icons";
 import { formatBytes } from "../../utils/imageLoader";
 
+/**---------------------------------------------------------------
+ * LibraryPanel()
+ * Show imported photos and let the user select or manage them.
+ *---------------------------------------------------------------*/
 export default function LibraryPanel({
   images,
   selectedImage,

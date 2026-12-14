@@ -4,14 +4,26 @@ import CollapsibleSection from "../../components/CollapsibleSection";
 import ColorWheel from "../../components/ColorWheel";
 import { createDefaultParams, HSL_COLOR_RANGES } from "../../types/editorDefaults";
 
+/**---------------------------------------------------------------
+ * ColorPanel()
+ * Collect white balance, channel, HSL and grading adjustments.
+ *---------------------------------------------------------------*/
 export default function ColorPanel({ params, onChangeParams, onCommit }) {
   const { color, hsl, grading } = params;
   const [activeHslKey, setActiveHslKey] = useState("red");
 
+  /**---------------------------------------------------------------
+   * setColor()
+   * Merge the changed color settings into the current edits.
+   *---------------------------------------------------------------*/
   const setColor = (key, val) => {
     onChangeParams({ ...params, color: { ...color, [key]: val } });
   };
 
+  /**---------------------------------------------------------------
+   * setHsl()
+   * Update hue, saturation or lightness for a color band.
+   *---------------------------------------------------------------*/
   const setHsl = (rangeKey, prop, val) => {
     onChangeParams({
       ...params,
@@ -22,6 +34,10 @@ export default function ColorPanel({ params, onChangeParams, onCommit }) {
     });
   };
 
+  /**---------------------------------------------------------------
+   * setGrading()
+   * Update the grading controls for a tonal range.
+   *---------------------------------------------------------------*/
   const setGrading = (zone, val) => {
     onChangeParams({
       ...params,

@@ -1,12 +1,15 @@
 # PixelStudio | Advanced DIP / Histogram Equalization
-# Redistributes pixel intensities to approximate a uniform histogram via the CDF.
 import numpy as np
 import cv2
 from pixels import clamp255
 from advanced_dip.shared import _to_luminance
 from advanced_dip.shared import _write_gray_to_rgba
 
+# ------------------------------------------------------------------
 # Start histogram_equalization
+# Use cumulative pixel counts to spread common intensity levels over a wider
+# range.
+# ------------------------------------------------------------------
 def histogram_equalization(out, settings):
     # s_k = round(((CDF(k) - CDF_min) / (N - CDF_min)) · 255)
     # Inputs from the card: grayscaleOnly.

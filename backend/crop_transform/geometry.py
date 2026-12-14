@@ -1,5 +1,4 @@
 # PixelStudio | Crop Transform / Geometry
-# Crop & Transform. Scale the preview first, then apply orientation, crop and resize.
 import numpy as np
 from PIL import Image
 from crop_transform.flip import flip
@@ -8,7 +7,11 @@ from crop_transform.straighten import straighten
 from crop_transform.crop import crop
 from crop_transform.resize import resize
 
+# ------------------------------------------------------------------
 # Start render_transformed_rgba
+# Crop & Transform. Scale the preview first, then apply orientation, crop and
+# resize.
+# ------------------------------------------------------------------
 def render_transformed_rgba(
     pil_img: Image.Image,
     transform: dict,

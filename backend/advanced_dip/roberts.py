@@ -1,11 +1,14 @@
 # PixelStudio | Advanced DIP / Roberts
-# Fast 2×2 diagonal difference operator sensitive to high-frequency diagonal edges.
 import numpy as np
 from scipy import ndimage
 from advanced_dip.shared import _to_luminance
 from advanced_dip.shared import _write_gray_to_rgba
 
+# ------------------------------------------------------------------
 # Start roberts
+# Fast 2×2 diagonal difference operator sensitive to high-frequency diagonal
+# edges.
+# ------------------------------------------------------------------
 def roberts(out, settings):
     # G_x = f(x,y) - f(x+1,y+1),  G_y = f(x+1,y) - f(x,y+1)
     # This operation has no adjustable settings.

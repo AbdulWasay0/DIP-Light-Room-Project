@@ -1,10 +1,13 @@
 # PixelStudio | Advanced DIP / Laplacian Sharpening
-# Enhances fine edges by subtracting the second-order spatial derivative (Laplacian) from the image.
 import numpy as np
 import cv2
 from pixels import clamp255
 
+# ------------------------------------------------------------------
 # Start laplacian_sharpening
+# Enhances fine edges by subtracting the second-order spatial derivative
+# (Laplacian) from the image.
+# ------------------------------------------------------------------
 def laplacian_sharpening(out, settings):
     # g = f - c · ∇²f,  where ∇²f = f(x+1,y)+f(x-1,y)+f(x,y+1)+f(x,y-1)-4f(x,y)
     # Inputs from the card: strength, diagonal.

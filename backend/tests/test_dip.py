@@ -18,9 +18,11 @@ from main import app
 
 
 class TestPythonDIPEngine(unittest.TestCase):
+    # ------------------------------------------------------------------
     # Start test_library_isolation
+    # A different browser must neither export nor clear another visitor's photo.
+    # ------------------------------------------------------------------
     def test_library_isolation(self):
-        # A different browser must neither export nor clear another visitor's photo.
         first, second = app.test_client(), app.test_client()
         buf = io.BytesIO()
         Image.new("RGB", (12, 12)).save(buf, "PNG")
@@ -33,9 +35,11 @@ class TestPythonDIPEngine(unittest.TestCase):
         first.delete(path)
     # End test_library_isolation
 
+    # ------------------------------------------------------------------
     # Start test_catalog
+    # Exercise every menu entry on a colorful image with nonuniform alpha.
+    # ------------------------------------------------------------------
     def test_catalog(self):
-        # Exercise every menu entry on a colorful image with nonuniform alpha.
         # Each result must preserve alpha. Disabled operations must be exact no-ops.
         config = app.test_client().get("/api/editor").get_json()
         self.assertEqual({item["type"] for item in config["catalog"]}, set(OPERATIONS))
@@ -49,9 +53,12 @@ class TestPythonDIPEngine(unittest.TestCase):
                 np.testing.assert_array_equal(apply_advanced_operation(pixels, op), pixels)
     # End test_catalog
 
+    # ------------------------------------------------------------------
     # Start test_presets
+    # Render every preset from the same original. Assert histogram counts and reset
+    # behavior.
+    # ------------------------------------------------------------------
     def test_presets(self):
-        # Render every preset from the same original. Assert histogram counts and reset behavior.
         config = app.test_client().get("/api/editor").get_json()
         image = Image.new("RGBA", (40, 32), (40, 120, 200, 180))
         self.assertEqual(len(config["presets"]), 8)
@@ -63,9 +70,12 @@ class TestPythonDIPEngine(unittest.TestCase):
         np.testing.assert_array_equal(process_image_pipeline(image, config["defaults"])["rgba"], np.asarray(image))
     # End test_presets
 
+    # ------------------------------------------------------------------
     # Start test_geometry_and_curve
+    # Check dimensions and locked resizing after rotating a landscape image
+    # clockwise.
+    # ------------------------------------------------------------------
     def test_geometry_and_curve(self):
-        # Check dimensions and locked resizing after rotating a landscape image clockwise.
         client = app.test_client()
         data = dict(width=120, height=80, transform=dict(rotate90=90, lockAspect=True))
         patch = client.post("/api/geometry", json=dict(data, axis="W", value=40)).get_json()
@@ -74,9 +84,11 @@ class TestPythonDIPEngine(unittest.TestCase):
         self.assertEqual(client.post("/api/curve", json={"points": points}).get_json()[128], 175)
     # End test_geometry_and_curve
 
+    # ------------------------------------------------------------------
     # Start test_light_lut_gamma
+    # Check light lut gamma. Assertions raise on mismatch. No return value.
+    # ------------------------------------------------------------------
     def test_light_lut_gamma(self):
-        # Check light lut gamma. Assertions raise on mismatch. No return value.
         lut = build_light_lut({"gamma": 2.0})
         self.assertEqual(int(lut[0]), 0)
         self.assertEqual(int(lut[255]), 255)
@@ -84,9 +96,11 @@ class TestPythonDIPEngine(unittest.TestCase):
         self.assertLess(int(lut[128]), 190)
     # End test_light_lut_gamma
 
+    # ------------------------------------------------------------------
     # Start test_curve_lut_monotonic
+    # Check curve lut monotonic. Assertions raise on mismatch. No return value.
+    # ------------------------------------------------------------------
     def test_curve_lut_monotonic(self):
-        # Check curve lut monotonic. Assertions raise on mismatch. No return value.
         lut = build_curve_lut([[0, 0], [128, 180], [255, 255]])
         self.assertEqual(int(lut[0]), 0)
         self.assertEqual(int(lut[128]), 180)
@@ -94,9 +108,11 @@ class TestPythonDIPEngine(unittest.TestCase):
         self.assertTrue(np.all(np.diff(lut.astype(np.int16)) >= 0))
     # End test_curve_lut_monotonic
 
+    # ------------------------------------------------------------------
     # Start test_histogram
+    # Check histogram. Assertions raise on mismatch. No return value.
+    # ------------------------------------------------------------------
     def test_histogram(self):
-        # Check histogram. Assertions raise on mismatch. No return value.
         buf = np.array(
             [
                 [[0, 0, 0, 255], [255, 255, 255, 255], [100, 150, 200, 255]],
@@ -112,9 +128,12 @@ class TestPythonDIPEngine(unittest.TestCase):
         self.assertEqual(hist["maxIntensity"], 255)
     # End test_histogram
 
+    # ------------------------------------------------------------------
     # Start test_advanced_dip_negative_and_median
+    # Check advanced dip negative and median. Assertions raise on mismatch. No
+    # return value.
+    # ------------------------------------------------------------------
     def test_advanced_dip_negative_and_median(self):
-        # Check advanced dip negative and median. Assertions raise on mismatch. No return value.
         buf = np.full((5, 5, 4), 100, dtype=np.uint8)
         buf[..., 3] = 255
 
@@ -129,9 +148,12 @@ class TestPythonDIPEngine(unittest.TestCase):
         self.assertEqual(int(denoised[2, 2, 0]), 100)
     # End test_advanced_dip_negative_and_median
 
+    # ------------------------------------------------------------------
     # Start test_flask_upload_process_export_delete
+    # Check flask upload process export delete. Assertions raise on mismatch. No
+    # return value.
+    # ------------------------------------------------------------------
     def test_flask_upload_process_export_delete(self):
-        # Check flask upload process export delete. Assertions raise on mismatch. No return value.
         client = app.test_client()
         img = Image.new("RGB", (32, 24), color=(120, 80, 40))
         buf = io.BytesIO()

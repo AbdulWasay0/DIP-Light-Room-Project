@@ -1,8 +1,11 @@
 # PixelStudio | Advanced DIP / Median Filter
-# Nonlinear order-statistic filter that removes impulse (salt-and-pepper) noise while preserving edges.
 from detail.median_filter import median_filter_rgba
 
+# ------------------------------------------------------------------
 # Start median_filter
+# Replace each value with the middle value of its sorted neighborhood to remove
+# isolated black and white noise.
+# ------------------------------------------------------------------
 def median_filter(out, settings):
     # g(x,y) = median{ f(x+i, y+j) | (i,j) ∈ W }
     # Inputs from the card: kernelSize.

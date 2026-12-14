@@ -1,10 +1,12 @@
 # PixelStudio | Advanced DIP / Closing
-# Fills small dark holes and narrow breaks while preserving overall foreground shape.
 import cv2
 from advanced_dip.shared import _write_gray_to_rgba
 from advanced_dip.shared import morphology_inputs
 
+# ------------------------------------------------------------------
 # Start closing
+# Dilate first, then erode to fill small dark gaps.
+# ------------------------------------------------------------------
 def closing(out, settings):
     # f • B = (f ⊕ B) ⊖ B
     # Inputs from the card: binaryMode, shape, kernelSize, iterations.

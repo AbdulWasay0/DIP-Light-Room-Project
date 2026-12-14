@@ -1,11 +1,14 @@
 # PixelStudio | Advanced DIP / Sobel
-# Detects horizontal and vertical edges using 3×3 gradient kernels with central smoothing weight 2.
 import numpy as np
 import cv2
 from advanced_dip.shared import _to_luminance
 from advanced_dip.shared import _write_gray_to_rgba
 
+# ------------------------------------------------------------------
 # Start sobel
+# Detects horizontal and vertical edges using 3×3 gradient kernels with central
+# smoothing weight 2.
+# ------------------------------------------------------------------
 def sobel(out, settings):
     # |∇f| = √(G_x² + G_y²),  G_x = [-1 0 1; -2 0 2; -1 0 1] * f
     # This operation has no adjustable settings.

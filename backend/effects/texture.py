@@ -1,9 +1,11 @@
 # PixelStudio | Effects / Texture
-# Boost fine structure using the difference from a narrow blur.
 import numpy as np
 import cv2
 
+# ------------------------------------------------------------------
 # Start apply_texture
+# Boost fine structure using the difference from a narrow blur.
+# ------------------------------------------------------------------
 def apply_texture(rgb_f, texture):
     # Use texture on floating RGB planes. Return values before final byte rounding.
     if texture != 0:

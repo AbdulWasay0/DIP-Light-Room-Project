@@ -1,9 +1,11 @@
 # PixelStudio | Effects / Clarity
-# Weight wide-radius detail by midtone luminance.
 import numpy as np
 import cv2
 
+# ------------------------------------------------------------------
 # Start apply_clarity
+# Weight wide-radius detail by midtone luminance.
+# ------------------------------------------------------------------
 def apply_clarity(rgb_f, clarity):
     # Use clarity on floating RGB planes. Return values before final byte rounding.
     if clarity != 0:

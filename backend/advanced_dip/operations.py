@@ -65,7 +65,11 @@ OPERATIONS = {
     "noise-poisson": noise_poisson,
 }
 
+# ------------------------------------------------------------------
 # Start apply_advanced_operation
+# Look up the selected algorithm and run it on a copy. Skip disabled or unknown
+# operations.
+# ------------------------------------------------------------------
 def apply_advanced_operation(rgba, op):
     # A disabled or unknown operation leaves the previous stage untouched.
     # Dispatch the selected op on a copy of rgba and return the resulting pixels.

@@ -1,8 +1,10 @@
 # PixelStudio | Light / Shadows
-# Lift or lower shadows with a smooth highlight cutoff.
 import numpy as np
 
+# ------------------------------------------------------------------
 # Start shadows
+# Lift or lower shadows with a smooth highlight cutoff.
+# ------------------------------------------------------------------
 def shadows(t, light):
     # Read the shadows slider from light. Return adjusted normalized tones t.
     shadows = float(light.get("shadows", 0)) / 100.0

@@ -3,13 +3,25 @@ import AdjustmentSlider from "../../components/AdjustmentSlider";
 import CollapsibleSection from "../../components/CollapsibleSection";
 import { createDefaultParams } from "../../types/editorDefaults";
 
+/**---------------------------------------------------------------
+ * DetailPanel()
+ * Collect sharpening and noise reduction settings.
+ *---------------------------------------------------------------*/
 export default function DetailPanel({ params, onChangeParams, onCommit }) {
   const { detail } = params;
 
+  /**---------------------------------------------------------------
+   * setDetail()
+   * Update the selected detail adjustment.
+   *---------------------------------------------------------------*/
   const setDetail = (key, val) => {
     onChangeParams({ ...params, detail: { ...detail, [key]: val } });
   };
 
+  /**---------------------------------------------------------------
+   * resetDetail()
+   * Restore default detail settings.
+   *---------------------------------------------------------------*/
   const resetDetail = () => {
     onChangeParams({ ...params, detail: createDefaultParams().detail });
     onCommit("Reset Detail");

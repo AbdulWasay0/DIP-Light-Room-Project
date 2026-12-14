@@ -2,6 +2,10 @@ import React from "react";
 import CollapsibleSection from "../../components/CollapsibleSection";
 import { editor } from "../../utils/apiClient";
 
+/**---------------------------------------------------------------
+ * PresetsPanel()
+ * Present the available looks and pass the chosen preset to the editor.
+ *---------------------------------------------------------------*/
 export default function PresetsPanel({ activePreset, onApplyPreset, onResetAll }) {
   return (
     <CollapsibleSection title="Curated Presets" defaultOpen onReset={onResetAll}>

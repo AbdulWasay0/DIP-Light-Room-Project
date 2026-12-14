@@ -1,8 +1,10 @@
 # PixelStudio | Crop Transform / Flip
-# Mirror horizontal and vertical axes independently.
 from PIL import Image
 
+# ------------------------------------------------------------------
 # Start flip
+# Mirror horizontal and vertical axes independently.
+# ------------------------------------------------------------------
 def flip(img, transform):
     # Apply transform to Pillow image img. Return the transformed image.
     if transform.get("flipH"):

@@ -1,8 +1,11 @@
 # PixelStudio | Light / Contrast
-# Scale distances from the midpoint 127.5.
 
 
+# ------------------------------------------------------------------
 # Start contrast
+# Move levels away from midpoint 127.5 for more contrast or toward it for less.
+# The midpoint stays fixed.
+# ------------------------------------------------------------------
 def contrast(v, light):
     # Read the contrast slider from light. Return adjusted intensity levels v.
     contrast_val = float(light.get("contrast", 0))

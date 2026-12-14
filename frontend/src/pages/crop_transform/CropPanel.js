@@ -6,6 +6,11 @@ import { ASPECT_RATIOS, createDefaultParams } from "../../types/editorDefaults";
 import useTool from "../../utils/useTool";
 import { toolRequest } from "../../utils/apiClient";
 
+/**---------------------------------------------------------------
+ * CropPanel()
+ * Collect rotation, flip, crop and resize settings and show dimensions from
+ * Flask.
+ *---------------------------------------------------------------*/
 export default function CropPanel({
   image,
   params,
@@ -27,11 +32,19 @@ export default function CropPanel({
   }, [image.id]);
   if (!dims) return null;
 
+  /**---------------------------------------------------------------
+   * setTransform()
+   * Merge a transform change and optionally record it in history.
+   *---------------------------------------------------------------*/
   const setTransform = (patch, commitLabel = null) => {
     onChangeParams({ ...params, transform: { ...transform, ...patch } });
     if (commitLabel) onCommit(commitLabel);
   };
 
+  /**---------------------------------------------------------------
+   * requestChange()
+   * Cancel the previous geometry request and apply only a current response.
+   *---------------------------------------------------------------*/
   const requestChange = async (action, label) => {
     if (pending.current) pending.current.abort();
     const controller = new AbortController();
@@ -47,11 +60,23 @@ export default function CropPanel({
       if (pending.current === controller) pending.current = null;
     }
   };
+  /**---------------------------------------------------------------
+   * handleAspectSelect()
+   * Ask Python for a crop matching the selected ratio.
+   *---------------------------------------------------------------*/
   const handleAspectSelect = aspect => requestChange({ aspect }, "Aspect Ratio " + aspect);
+  /**---------------------------------------------------------------
+   * resize()
+   * Display the typed dimension while Python calculates the updated size.
+   *---------------------------------------------------------------*/
   const resize = (axis, value) => {
     setDraft({ [axis]: value });
     requestChange({ axis, value });
   };
+  /**---------------------------------------------------------------
+   * finishResize()
+   * Record the resize when the dimension edit finishes.
+   *---------------------------------------------------------------*/
   const finishResize = label => {
     setDraft({});
     if (pending.current) pending.current.commitLabel = label;

@@ -4,9 +4,18 @@ import CollapsibleSection from "../../components/CollapsibleSection";
 import ToneCurveEditor from "../../components/ToneCurveEditor";
 import { createDefaultParams } from "../../types/editorDefaults";
 
+/**---------------------------------------------------------------
+ * LightPanel()
+ * Display tone sliders and the curve editor for brightness adjustments.
+ *---------------------------------------------------------------*/
 export default function LightPanel({ params, onChangeParams, onCommit }) {
   const { light, curve } = params;
 
+  /**---------------------------------------------------------------
+   * setLight()
+   * Update the selected light control and request a preview through the
+   * parent.
+   *---------------------------------------------------------------*/
   const setLight = (key, val) => {
     onChangeParams({
       ...params,
@@ -14,6 +23,10 @@ export default function LightPanel({ params, onChangeParams, onCommit }) {
     });
   };
 
+  /**---------------------------------------------------------------
+   * resetLight()
+   * Restore default light adjustments.
+   *---------------------------------------------------------------*/
   const resetLight = () => {
     onChangeParams({ ...params, light: createDefaultParams().light });
     onCommit("Reset Light");

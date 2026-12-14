@@ -2,9 +2,12 @@
 import math
 
 
+# ------------------------------------------------------------------
 # Start dimensions
+# Use source width, height and transform to return rotated, cropped and output
+# sizes.
+# ------------------------------------------------------------------
 def dimensions(width, height, transform):
-    # Use source width, height and transform to return rotated, cropped and output sizes.
     if transform.get("rotate90", 0) % 180 == 90:
         width, height = height, width
     crop = transform.get("crop") or {}
@@ -16,9 +19,11 @@ def dimensions(width, height, transform):
 # End dimensions
 
 
+# ------------------------------------------------------------------
 # Start change_size
+# Respect the cropped aspect ratio when the padlock is active.
+# ------------------------------------------------------------------
 def change_size(dims, transform, axis, value):
-    # Respect the cropped aspect ratio when the padlock is active.
     # Use the edited axis and value with cropped dims to return a resize patch.
     w, h = dims["croppedW"], dims["croppedH"]
     size = max(16, min(8000, float(value or 0) or (w if axis == "W" else h)))
@@ -30,9 +35,12 @@ def change_size(dims, transform, axis, value):
 # End change_size
 
 
+# ------------------------------------------------------------------
 # Start aspect_crop
+# Convert the selected ratio key into a centered crop patch for the rotated
+# dims.
+# ------------------------------------------------------------------
 def aspect_crop(dims, transform, key):
-    # Convert the selected ratio key into a centered crop patch for the rotated dims.
     if key == "free":
         return {"aspectRatio": key}
     if key == "custom":

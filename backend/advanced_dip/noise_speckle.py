@@ -1,10 +1,13 @@
 # PixelStudio | Advanced DIP / Noise Speckle
-# Simulates signal-dependent multiplicative noise common in coherent radar and ultrasound.
 import numpy as np
 import math
 from pixels import clamp255
 
+# ------------------------------------------------------------------
 # Start noise_speckle
+# Simulates signal-dependent multiplicative noise common in coherent radar and
+# ultrasound.
+# ------------------------------------------------------------------
 def noise_speckle(out, settings):
     # I'(x,y) = I(x,y) · (1 + η),  η ~ N(0, σ²)
     # Inputs from the card: variance, seed.

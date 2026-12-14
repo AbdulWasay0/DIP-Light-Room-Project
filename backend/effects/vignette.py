@@ -1,9 +1,11 @@
 # PixelStudio | Effects / Vignette
-# Smoothly darken pixels beyond a normalized radius.
 import numpy as np
 import math
 
+# ------------------------------------------------------------------
 # Start apply_vignette
+# Smoothly darken pixels beyond a normalized radius.
+# ------------------------------------------------------------------
 def apply_vignette(rgb_f, effects):
     # Use effects on floating RGB planes. Return values before final byte rounding.
     h, w = rgb_f.shape[:2]

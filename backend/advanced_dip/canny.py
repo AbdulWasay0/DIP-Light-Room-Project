@@ -1,12 +1,15 @@
 # PixelStudio | Advanced DIP / Canny
-# Multi-stage optimal edge detector producing thin, connected single-pixel-wide edges.
 import numpy as np
 import cv2
 from pixels import clamp255
 from advanced_dip.shared import _to_luminance
 from advanced_dip.shared import _write_gray_to_rgba
 
+# ------------------------------------------------------------------
 # Start canny
+# Smooth noise, locate sharp brightness changes and thin the edges. Keep weak
+# edges connected to strong ones using two thresholds.
+# ------------------------------------------------------------------
 def canny(out, settings):
     # Gaussian(σ) -> Sobel |∇f|, θ -> Non-Max Suppression -> Hysteresis (T_low, T_high)
     # Inputs from the card: sigma, lowThreshold, highThreshold.

@@ -1,6 +1,10 @@
 import React, { useState } from "react";
 import { IconChevron, IconReset } from "./Icons";
 
+/**---------------------------------------------------------------
+ * CollapsibleSection()
+ * Group controls under a header that expands or hides them.
+ *---------------------------------------------------------------*/
 export default function CollapsibleSection({
   title,
   defaultOpen = true,

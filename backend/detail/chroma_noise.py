@@ -1,10 +1,12 @@
 # Detail Enhancement | Chroma noise reduction
-# Average the two color-difference channels with a 3 or 5 pixel kernel.
 import cv2
 import numpy as np
 
 
+# ------------------------------------------------------------------
 # Start reduce_chroma
+# Average the two color-difference channels with a 3 or 5 pixel kernel.
+# ------------------------------------------------------------------
 def reduce_chroma(ycrcb, color_strength):
     # Blend the indicated plane using color_strength percent and return the updated YCrCb array.
     cr_ch, cb_ch = ycrcb[..., 1], ycrcb[..., 2]

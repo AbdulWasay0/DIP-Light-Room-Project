@@ -1,5 +1,4 @@
 # PixelStudio | Light / Adjustments
-# Light. Compute the ordered changes just once for all 256 possible input levels.
 import numpy as np
 from pixels import clamp255
 from light.exposure import exposure
@@ -11,7 +10,11 @@ from light.highlights import highlights
 from light.contrast import contrast
 from light.gamma import gamma
 
+# ------------------------------------------------------------------
 # Start build_light_lut
+# Calculate the adjusted value for each of the 256 input levels once. Pixels
+# with the same level reuse the same table entry.
+# ------------------------------------------------------------------
 def build_light_lut(light):
     # Run the Light sliders in processing order and return a 256-entry byte lookup table.
     v = np.arange(256, dtype=np.float32)

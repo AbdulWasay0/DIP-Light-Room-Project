@@ -1,5 +1,9 @@
 import React from "react";
 
+/**---------------------------------------------------------------
+ * Svg()
+ * Provide a common SVG frame for the editor icons.
+ *---------------------------------------------------------------*/
 const Svg = ({ size = 16, children, className = "" }) => (
   <svg
     width={size}
@@ -17,6 +21,10 @@ const Svg = ({ size = 16, children, className = "" }) => (
   </svg>
 );
 
+/**---------------------------------------------------------------
+ * IconLogo()
+ * Draw the Logo icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconLogo = ({ size = 20 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <rect x="2" y="2" width="20" height="20" rx="5" fill="#3B82F6" />
@@ -25,6 +33,10 @@ export const IconLogo = ({ size = 20 }) => (
   </svg>
 );
 
+/**---------------------------------------------------------------
+ * IconUpload()
+ * Draw the Upload icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconUpload = ({ size }) => (
   <Svg size={size}>
     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -33,6 +45,10 @@ export const IconUpload = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconUndo()
+ * Draw the Undo icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconUndo = ({ size }) => (
   <Svg size={size}>
     <path d="M3 7v6h6" />
@@ -40,6 +56,10 @@ export const IconUndo = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconRedo()
+ * Draw the Redo icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconRedo = ({ size }) => (
   <Svg size={size}>
     <path d="M21 7v6h-6" />
@@ -47,6 +67,10 @@ export const IconRedo = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconCompare()
+ * Draw the Compare icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconCompare = ({ size }) => (
   <Svg size={size}>
     <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -54,6 +78,10 @@ export const IconCompare = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconReset()
+ * Draw the Reset icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconReset = ({ size }) => (
   <Svg size={size}>
     <polyline points="1 4 1 10 7 10" />
@@ -61,6 +89,10 @@ export const IconReset = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconExport()
+ * Draw the Export icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconExport = ({ size }) => (
   <Svg size={size}>
     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -69,6 +101,10 @@ export const IconExport = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconSettings()
+ * Draw the Settings icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconSettings = ({ size }) => (
   <Svg size={size}>
     <circle cx="12" cy="12" r="3" />
@@ -76,6 +112,10 @@ export const IconSettings = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconFullscreen()
+ * Draw the Fullscreen icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconFullscreen = ({ size }) => (
   <Svg size={size}>
     <polyline points="15 3 21 3 21 9" />
@@ -85,6 +125,10 @@ export const IconFullscreen = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconLibrary()
+ * Draw the Library icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconLibrary = ({ size }) => (
   <Svg size={size}>
     <rect x="3" y="3" width="7" height="7" rx="1" />
@@ -94,6 +138,10 @@ export const IconLibrary = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconLight()
+ * Draw the Light icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconLight = ({ size }) => (
   <Svg size={size}>
     <circle cx="12" cy="12" r="4" />
@@ -101,6 +149,10 @@ export const IconLight = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconColor()
+ * Draw the Color icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconColor = ({ size }) => (
   <Svg size={size}>
     <circle cx="13.5" cy="6.5" r="2.5" />
@@ -111,18 +163,30 @@ export const IconColor = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconEffects()
+ * Draw the Effects icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconEffects = ({ size }) => (
   <Svg size={size}>
     <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z" />
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconDetail()
+ * Draw the Detail icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconDetail = ({ size }) => (
   <Svg size={size}>
     <polygon points="12 2 2 22 22 22 12 2" />
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconCrop()
+ * Draw the Crop icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconCrop = ({ size }) => (
   <Svg size={size}>
     <path d="M6 2v14a2 2 0 0 0 2 2h14" />
@@ -130,6 +194,10 @@ export const IconCrop = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconCpu()
+ * Draw the Cpu icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconCpu = ({ size }) => (
   <Svg size={size}>
     <rect x="4" y="4" width="16" height="16" rx="2" />
@@ -138,6 +206,10 @@ export const IconCpu = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconPresets()
+ * Draw the Presets icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconPresets = ({ size }) => (
   <Svg size={size}>
     <line x1="4" y1="21" x2="4" y2="14" />
@@ -152,6 +224,10 @@ export const IconPresets = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconHistory()
+ * Draw the History icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconHistory = ({ size }) => (
   <Svg size={size}>
     <circle cx="12" cy="12" r="9" />
@@ -159,6 +235,10 @@ export const IconHistory = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconZoomIn()
+ * Draw the Zoom In icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconZoomIn = ({ size }) => (
   <Svg size={size}>
     <circle cx="11" cy="11" r="8" />
@@ -168,6 +248,10 @@ export const IconZoomIn = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconZoomOut()
+ * Draw the Zoom Out icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconZoomOut = ({ size }) => (
   <Svg size={size}>
     <circle cx="11" cy="11" r="8" />
@@ -176,6 +260,10 @@ export const IconZoomOut = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconPlus()
+ * Draw the Plus icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconPlus = ({ size }) => (
   <Svg size={size}>
     <line x1="12" y1="5" x2="12" y2="19" />
@@ -183,6 +271,10 @@ export const IconPlus = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconTrash()
+ * Draw the Trash icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconTrash = ({ size }) => (
   <Svg size={size}>
     <polyline points="3 6 5 6 21 6" />
@@ -190,6 +282,10 @@ export const IconTrash = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconInfo()
+ * Draw the Info icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconInfo = ({ size }) => (
   <Svg size={size}>
     <circle cx="12" cy="12" r="10" />
@@ -198,12 +294,20 @@ export const IconInfo = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconChevron()
+ * Draw the Chevron icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconChevron = ({ size, rotated }) => (
   <Svg size={size} className={rotated ? "icon-rotated" : ""}>
     <polyline points="6 9 12 15 18 9" />
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconRotateCW()
+ * Draw the Rotate CW icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconRotateCW = ({ size }) => (
   <Svg size={size}>
     <polyline points="23 4 23 10 17 10" />
@@ -211,6 +315,10 @@ export const IconRotateCW = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconRotateCCW()
+ * Draw the Rotate CCW icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconRotateCCW = ({ size }) => (
   <Svg size={size}>
     <polyline points="1 4 1 10 7 10" />
@@ -218,6 +326,10 @@ export const IconRotateCCW = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconFlipH()
+ * Draw the Flip H icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconFlipH = ({ size }) => (
   <Svg size={size}>
     <line x1="12" y1="3" x2="12" y2="21" />
@@ -226,6 +338,10 @@ export const IconFlipH = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconFlipV()
+ * Draw the Flip V icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconFlipV = ({ size }) => (
   <Svg size={size}>
     <line x1="3" y1="12" x2="21" y2="12" />
@@ -234,6 +350,10 @@ export const IconFlipV = ({ size }) => (
   </Svg>
 );
 
+/**---------------------------------------------------------------
+ * IconClose()
+ * Draw the Close icon using SVG.
+ *---------------------------------------------------------------*/
 export const IconClose = ({ size }) => (
   <Svg size={size}>
     <line x1="18" y1="6" x2="6" y2="18" />

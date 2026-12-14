@@ -1,8 +1,10 @@
 # PixelStudio | Crop Transform / Rotation
-# Convert clockwise quarter turns to Pillow transpose operations.
 from PIL import Image
 
+# ------------------------------------------------------------------
 # Start rotation
+# Convert clockwise quarter turns to Pillow transpose operations.
+# ------------------------------------------------------------------
 def rotation(img, rot90):
     # PIL rotate is counter-clockwise; UI rotate90 is clockwise
     # Apply rot90 to Pillow image img. Return the transformed image.

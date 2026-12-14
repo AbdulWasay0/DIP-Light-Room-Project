@@ -1,8 +1,11 @@
 # PixelStudio | Advanced DIP / Negative
-# Inverts intensity levels to enhance white or gray detail embedded in dark regions.
 
 
+# ------------------------------------------------------------------
 # Start negative
+# Inverts intensity levels to enhance white or gray detail embedded in dark
+# regions.
+# ------------------------------------------------------------------
 def negative(out, settings):
     # s = (L - 1) - r,  where L = 256 for 8-bit images
     # This operation has no adjustable settings.

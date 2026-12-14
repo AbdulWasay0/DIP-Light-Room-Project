@@ -1,6 +1,10 @@
 import React from "react";
 import { IconClose } from "./Icons";
 
+/**---------------------------------------------------------------
+ * SettingsModal()
+ * Display editor preferences and pass changes to the app.
+ *---------------------------------------------------------------*/
 export default function SettingsModal({
   settings,
   onUpdate,

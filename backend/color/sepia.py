@@ -1,8 +1,10 @@
 # PixelStudio | Color / Sepia
-# Blend the warm sepia matrix with the incoming channels.
 import numpy as np
 
+# ------------------------------------------------------------------
 # Start sepia
+# Blend the warm sepia matrix with the incoming channels.
+# ------------------------------------------------------------------
 def sepia(r, g, b, color):
     # Adjust the r, g, b planes using color. Return three updated planes.
     sepia_amt = float(np.clip(float(color.get("sepia", 0)) / 100.0, 0.0, 1.0))

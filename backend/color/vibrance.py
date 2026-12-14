@@ -1,8 +1,10 @@
 # PixelStudio | Color / Vibrance
-# Increase weakly saturated colors more than vivid colors.
 import numpy as np
 
+# ------------------------------------------------------------------
 # Start vibrance
+# Increase weakly saturated colors more than vivid colors.
+# ------------------------------------------------------------------
 def vibrance(s, vib_adj):
     # Return saturation s lifted in proportion to the unused range and vib_adj.
     if vib_adj != 0.0:

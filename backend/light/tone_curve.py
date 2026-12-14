@@ -1,8 +1,10 @@
 # PixelStudio | Light / Tone Curve
-# Light. Interpolate control points to map each input level to a new intensity.
 import numpy as np
 
+# ------------------------------------------------------------------
 # Start build_curve_lut
+# Light. Interpolate control points to map each input level to a new intensity.
+# ------------------------------------------------------------------
 def build_curve_lut(points) -> np.ndarray:
     # Sort the input point pairs, interpolate smoothly and return a 256-entry tone table.
     """Build a 256-entry uint8 LUT using Fritsch-Carlson monotonic cubic Hermite interpolation."""

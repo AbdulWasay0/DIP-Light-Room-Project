@@ -2,6 +2,10 @@ import React, { useRef, useState } from "react";
 import { clamp } from "../utils/clamp";
 import AdjustmentSlider from "./AdjustmentSlider";
 
+/**---------------------------------------------------------------
+ * ColorWheel()
+ * Select a grading color using the pointer position on the wheel.
+ *---------------------------------------------------------------*/
 export default function ColorWheel({ label, value, onChange, onCommit }) {
   const wheelRef = useRef(null);
   const [dragging, setDragging] = useState(false);
@@ -9,6 +13,10 @@ export default function ColorWheel({ label, value, onChange, onCommit }) {
   const size = 112;
   const radius = size / 2 - 4;
 
+  /**---------------------------------------------------------------
+   * updateFromPointer()
+   * Convert pointer angle and distance into hue and saturation.
+   *---------------------------------------------------------------*/
   const updateFromPointer = (e) => {
     const rect = wheelRef.current.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
@@ -22,17 +30,29 @@ export default function ColorWheel({ label, value, onChange, onCommit }) {
     onChange({ ...value, h: Math.round(angle), s: sat });
   };
 
+  /**---------------------------------------------------------------
+   * handleDown()
+   * Start selecting a color on the wheel.
+   *---------------------------------------------------------------*/
   const handleDown = (e) => {
     setDragging(true);
     e.currentTarget.setPointerCapture(e.pointerId);
     updateFromPointer(e);
   };
 
+  /**---------------------------------------------------------------
+   * handleMove()
+   * Update the active control while the pointer is dragged.
+   *---------------------------------------------------------------*/
   const handleMove = (e) => {
     if (!dragging) return;
     updateFromPointer(e);
   };
 
+  /**---------------------------------------------------------------
+   * handleUp()
+   * Finish the drag and release the active control.
+   *---------------------------------------------------------------*/
   const handleUp = () => {
     if (dragging) {
       setDragging(false);

@@ -5,6 +5,10 @@ import { clamp } from "../utils/clamp";
  * Interactive Crop Overlay with draggable region, 4 corner resize handles,
  * rule-of-thirds grid, and aspect ratio enforcement.
  */
+/**---------------------------------------------------------------
+ * CropOverlay()
+ * Draw the crop frame and let the user move or resize it over the preview.
+ *---------------------------------------------------------------*/
 export default function CropOverlay({
   crop,
   imageWidth,
@@ -17,6 +21,10 @@ export default function CropOverlay({
   const boxRef = useRef(null);
   const [dragState, setDragState] = useState(null);
 
+  /**---------------------------------------------------------------
+   * startDrag()
+   * Record the active crop handle and initial position.
+   *---------------------------------------------------------------*/
   const startDrag = (mode, e) => {
     e.stopPropagation();
     e.preventDefault();
@@ -31,6 +39,10 @@ export default function CropOverlay({
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
+  /**---------------------------------------------------------------
+   * handleMove()
+   * Update the active control while the pointer is dragged.
+   *---------------------------------------------------------------*/
   const handleMove = (e) => {
     if (!dragState) return;
     const { mode, startX, startY, rect, initCrop } = dragState;
@@ -78,10 +90,18 @@ export default function CropOverlay({
     onChange({ x, y, w, h });
   };
 
+  /**---------------------------------------------------------------
+   * handleUp()
+   * Finish the drag and release the active control.
+   *---------------------------------------------------------------*/
   const handleUp = () => {
     setDragState(null);
   };
 
+  /**---------------------------------------------------------------
+   * pct()
+   * Convert a fraction of the image into a CSS percentage.
+   *---------------------------------------------------------------*/
   const pct = (v) => `${v * 100}%`;
 
   return (

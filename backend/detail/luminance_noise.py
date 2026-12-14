@@ -1,10 +1,12 @@
 # Detail Enhancement | Luminance noise reduction
-# Use an edge-preserving bilateral blur on brightness only.
 import cv2
 import numpy as np
 
 
+# ------------------------------------------------------------------
 # Start reduce_luminance
+# Use an edge-preserving bilateral blur on brightness only.
+# ------------------------------------------------------------------
 def reduce_luminance(ycrcb, lum_strength):
     # Blend the indicated plane using lum_strength percent and return the updated YCrCb array.
     y_ch = ycrcb[..., 0]

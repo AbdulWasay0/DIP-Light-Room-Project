@@ -1,9 +1,12 @@
 # PixelStudio | Advanced DIP / Max Filter
-# Replaces each pixel with the brightest value in its neighborhood (removes dark pepper noise).
 import numpy as np
 import cv2
 
+# ------------------------------------------------------------------
 # Start max_filter
+# Replaces each pixel with the brightest value in its neighborhood (removes dark
+# pepper noise).
+# ------------------------------------------------------------------
 def max_filter(out, settings):
     # g(x,y) = max{ f(x+i, y+j) }
     # Inputs from the card: kernelSize.

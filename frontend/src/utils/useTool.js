@@ -2,6 +2,11 @@ import { useEffect, useState } from "react";
 import { toolRequest } from "./apiClient";
 
 // Only refresh the displayed curve or dimensions when their inputs change.
+/**---------------------------------------------------------------
+ * useTool()
+ * Wait briefly before requesting curve or dimension data and cancel stale
+ * requests.
+ *---------------------------------------------------------------*/
 export default function useTool(path, data) {
   const [result, setResult] = useState(null);
   const payload = JSON.stringify(data);

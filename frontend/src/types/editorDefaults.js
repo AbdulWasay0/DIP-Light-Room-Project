@@ -33,14 +33,26 @@ export const ASPECT_RATIOS = [
   { key: "custom", label: "Custom", ratio: null },
 ];
 
+/**---------------------------------------------------------------
+ * createDefaultParams()
+ * Return an independent copy of the default settings from Flask.
+ *---------------------------------------------------------------*/
 export function createDefaultParams() {
   return cloneParams(editor.defaults);
 }
 
+/**---------------------------------------------------------------
+ * cloneParams()
+ * Copy nested settings so later edits cannot overwrite earlier snapshots.
+ *---------------------------------------------------------------*/
 export function cloneParams(params) {
   return JSON.parse(JSON.stringify(params));
 }
 
+/**---------------------------------------------------------------
+ * hasEdits()
+ * Compare current adjustments with the defaults to detect changes.
+ *---------------------------------------------------------------*/
 export function hasEdits(params) {
   if (!params) return false;
   const def = createDefaultParams();

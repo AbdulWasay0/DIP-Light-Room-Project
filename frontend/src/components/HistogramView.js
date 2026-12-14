@@ -1,5 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 
+/**---------------------------------------------------------------
+ * HistogramView()
+ * Plot the intensity counts returned by Python for the selected channels.
+ *---------------------------------------------------------------*/
 export default function HistogramView({ histogram, originalHistogram }) {
   const canvasRef = useRef(null);
   const [mode, setMode] = useState("rgb"); // 'rgb' | 'lum' | 'r' | 'g' | 'b'
@@ -32,6 +36,10 @@ export default function HistogramView({ histogram, originalHistogram }) {
       ctx.stroke();
     }
 
+    /**---------------------------------------------------------------
+     * drawChannel()
+     * Draw one histogram series using the bin counts and graph scale.
+     *---------------------------------------------------------------*/
     const drawChannel = (bins, maxVal, fillColor, strokeColor, isOutlineOnly = false) => {
       ctx.beginPath();
       ctx.moveTo(0, h);

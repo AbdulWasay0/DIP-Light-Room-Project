@@ -1,5 +1,4 @@
 # PixelStudio | Pipeline
-# Every page. Start from the original for each preview and full resolution export.
 from PIL import Image
 from detail.gaussian_filter import gaussian_blur_rgba
 from detail.median_filter import median_filter_rgba
@@ -18,7 +17,11 @@ from detail.sharpening import apply_detail_sharpening
 from effects.sharpening import apply_effects_sharpening
 from effects.gaussian_blur import apply_effects_gaussian_blur
 
+# ------------------------------------------------------------------
 # Start process_image_pipeline
+# Rebuild each preview or export from the original. Each stage passes its pixels
+# to the next, so repeated slider changes do not accumulate edits.
+# ------------------------------------------------------------------
 def process_image_pipeline(
     pil_img: Image.Image,
     params: dict,

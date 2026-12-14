@@ -1,8 +1,11 @@
 # PixelStudio | Advanced DIP / Noise Salt Pepper
-# Randomly corrupts pixels to pure black (0) or pure white (255) at a given density.
 import numpy as np
 
+# ------------------------------------------------------------------
 # Start noise_salt_pepper
+# Randomly corrupts pixels to pure black (0) or pure white (255) at a given
+# density.
+# ------------------------------------------------------------------
 def noise_salt_pepper(out, settings):
     # P(I'=0) = d/2,  P(I'=255) = d/2
     # Inputs from the card: density, seed.

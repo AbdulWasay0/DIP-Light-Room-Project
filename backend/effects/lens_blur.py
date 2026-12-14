@@ -1,9 +1,11 @@
 # PixelStudio | Effects / Lens Blur
-# Average pixels within a normalized circular aperture.
 import numpy as np
 import cv2
 
+# ------------------------------------------------------------------
 # Start lens_blur_rgba
+# Average pixels within a normalized circular aperture.
+# ------------------------------------------------------------------
 def lens_blur_rgba(rgba: np.ndarray, radius: float) -> np.ndarray:
     # Read RGBA pixels and radius. Return filtered pixels with alpha intact.
     r = min(10, int(round(radius)))

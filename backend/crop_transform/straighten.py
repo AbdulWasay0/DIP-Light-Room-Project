@@ -1,9 +1,11 @@
 # PixelStudio | Crop Transform / Straighten
-# Rotate around the center and zoom to hide empty corners.
 import math
 from PIL import Image
 
+# ------------------------------------------------------------------
 # Start straighten
+# Rotate around the center and zoom to hide empty corners.
+# ------------------------------------------------------------------
 def straighten(img, transform):
     # Apply transform to Pillow image img. Return the transformed image.
     straighten = float(transform.get("straighten", 0.0))

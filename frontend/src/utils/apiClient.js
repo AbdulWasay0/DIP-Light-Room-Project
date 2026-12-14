@@ -1,5 +1,10 @@
 const API_BASE = process.env.REACT_APP_API_URL || "";
 
+/**---------------------------------------------------------------
+ * uploadImageToBackend()
+ * Load editor settings if needed and send a file to Flask as multipart
+ * data.
+ *---------------------------------------------------------------*/
 export async function uploadImageToBackend(file) {
   // The editor shell can open before the processing service is available.
   if (!editor.defaults) {
@@ -26,6 +31,10 @@ export async function uploadImageToBackend(file) {
   return res.json();
 }
 
+/**---------------------------------------------------------------
+ * processImageOnBackend()
+ * Send the image ID and edits to Flask for a preview and histogram data.
+ *---------------------------------------------------------------*/
 export async function processImageOnBackend(
   imageId,
   params,
@@ -49,6 +58,10 @@ export async function processImageOnBackend(
   return res.json();
 }
 
+/**---------------------------------------------------------------
+ * exportImageOnBackend()
+ * Request an encoded file and return its binary contents and dimensions.
+ *---------------------------------------------------------------*/
 export async function exportImageOnBackend(imageId, params, format, quality) {
   const res = await fetch(`${API_BASE}/api/images/${imageId}/export`, {
     method: "POST",
@@ -64,12 +77,20 @@ export async function exportImageOnBackend(imageId, params, format, quality) {
   return { blob, width: outWidth, height: outHeight };
 }
 
+/**---------------------------------------------------------------
+ * deleteImageOnBackend()
+ * Ask Flask to release a single stored original.
+ *---------------------------------------------------------------*/
 export async function deleteImageOnBackend(imageId) {
   try {
     await fetch(`${API_BASE}/api/images/${imageId}`, { method: "DELETE" });
   } catch (_) {}
 }
 
+/**---------------------------------------------------------------
+ * clearImagesOnBackend()
+ * Ask Flask to remove this session's stored originals.
+ *---------------------------------------------------------------*/
 export async function clearImagesOnBackend() {
   try {
     await fetch(`${API_BASE}/api/images`, { method: "DELETE" });
@@ -78,6 +99,10 @@ export async function clearImagesOnBackend() {
 
 // Load the tool descriptions and complete preset settings once per tab.
 export const editor = {};
+/**---------------------------------------------------------------
+ * loadEditor()
+ * Fetch defaults, presets and the algorithm catalog for this browser tab.
+ *---------------------------------------------------------------*/
 async function loadEditor() {
   const response = await fetch(API_BASE + "/api/editor");
   if (!response.ok) throw new Error("Start the Flask backend and reload.");
@@ -86,6 +111,10 @@ async function loadEditor() {
   Object.assign(editor, config);
 }
 
+/**---------------------------------------------------------------
+ * toolRequest()
+ * Send tool settings to Flask and return the calculated JSON result.
+ *---------------------------------------------------------------*/
 export async function toolRequest(path, data, signal) {
   const response = await fetch(API_BASE + "/api/" + path, {
     method: "POST", headers: { "Content-Type": "application/json" },

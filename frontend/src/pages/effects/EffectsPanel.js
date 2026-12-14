@@ -3,13 +3,25 @@ import AdjustmentSlider from "../../components/AdjustmentSlider";
 import CollapsibleSection from "../../components/CollapsibleSection";
 import { createDefaultParams } from "../../types/editorDefaults";
 
+/**---------------------------------------------------------------
+ * EffectsPanel()
+ * Collect visual effects settings for the Python processing pipeline.
+ *---------------------------------------------------------------*/
 export default function EffectsPanel({ params, onChangeParams, onCommit }) {
   const { effects } = params;
 
+  /**---------------------------------------------------------------
+   * setEff()
+   * Update the changed effect while retaining other settings.
+   *---------------------------------------------------------------*/
   const setEff = (key, val) => {
     onChangeParams({ ...params, effects: { ...effects, [key]: val } });
   };
 
+  /**---------------------------------------------------------------
+   * resetEffects()
+   * Restore default effect values.
+   *---------------------------------------------------------------*/
   const resetEffects = () => {
     onChangeParams({ ...params, effects: createDefaultParams().effects });
     onCommit("Reset Effects");

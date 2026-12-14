@@ -1,8 +1,10 @@
 # PixelStudio | Light / Gamma
-# Apply inverse gamma to normalized levels, then restore the byte scale.
 import numpy as np
 
+# ------------------------------------------------------------------
 # Start gamma
+# Apply inverse gamma to normalized levels, then restore the byte scale.
+# ------------------------------------------------------------------
 def gamma(v, light):
     # Read the gamma slider from light. Return adjusted intensity levels v.
     gamma = float(np.clip(light.get("gamma", 1.0), 0.1, 3.0))

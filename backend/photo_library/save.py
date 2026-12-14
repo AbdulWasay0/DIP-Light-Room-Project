@@ -3,9 +3,12 @@ from PIL import Image
 import io
 
 
+# ------------------------------------------------------------------
 # Start encode_image
+# Use format_name and fractional quality to return encoded RGBA data and a MIME
+# type.
+# ------------------------------------------------------------------
 def encode_image(rgba, format_name, quality):
-    # Use format_name and fractional quality to return encoded RGBA data and a MIME type.
     pil_out = Image.fromarray(rgba, mode="RGBA")
     buf = io.BytesIO()
     fmt = format_name.lower()

@@ -8,9 +8,11 @@ images = {}
 lock = RLock()
 
 
+# ------------------------------------------------------------------
 # Start expire_images
+# Called under the lock. Release idle hosted originals after 30 minutes.
+# ------------------------------------------------------------------
 def expire_images():
-    # Called under the lock. Release idle hosted originals after 30 minutes.
     if current_app.config.get("SESSION_COOKIE_SECURE"):
         cutoff = monotonic() - 1800
         for key, (_, last_used) in list(images.items()):
@@ -19,9 +21,11 @@ def expire_images():
 # End expire_images
 
 
+# ------------------------------------------------------------------
 # Start store_image
+# Associate the decoded image with this browser and its last access time.
+# ------------------------------------------------------------------
 def store_image(image_id, image):
-    # Associate the decoded image with this browser and its last access time.
     owner = session.setdefault("library", secrets.token_hex(16))
     with lock:
         expire_images()
@@ -29,16 +33,21 @@ def store_image(image_id, image):
 # End store_image
 
 
+# ------------------------------------------------------------------
 # Start image_count
+# Only count the current visitor's originals.
+# ------------------------------------------------------------------
 def image_count():
-    # Only count the current visitor's originals.
     with lock:
         expire_images()
         return sum(owner == session.get("library") for owner, _ in images)
 # End image_count
 
 
+# ------------------------------------------------------------------
 # Start get_image
+# Find the original by ID for this browser and refresh its last access time.
+# ------------------------------------------------------------------
 def get_image(image_id):
     # A restart clears RAM, so an old tab may refer to a missing original.
     # Find image_id in memory and return its original Pillow image or a 404.
@@ -53,18 +62,22 @@ def get_image(image_id):
 # End get_image
 
 
+# ------------------------------------------------------------------
 # Start remove_image
+# Release the original for image_id and return its deletion receipt.
+# ------------------------------------------------------------------
 def remove_image(image_id):
-    # Release the original for image_id and return its deletion receipt.
     with lock:
         images.pop((session.get("library"), image_id), None)
     return {"deleted": image_id}
 # End remove_image
 
 
+# ------------------------------------------------------------------
 # Start clear_library
+# Release only this browser's originals.
+# ------------------------------------------------------------------
 def clear_library():
-    # Release only this browser's originals.
     with lock:
         for key in list(images):
             if key[0] == session.get("library"):

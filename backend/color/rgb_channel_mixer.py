@@ -1,8 +1,10 @@
 # PixelStudio | Color / Rgb Channel Mixer
-# Multiply each channel by its own gain percentage.
 import numpy as np
 
+# ------------------------------------------------------------------
 # Start rgb_channel_mixer
+# Multiply each channel by its own gain percentage.
+# ------------------------------------------------------------------
 def rgb_channel_mixer(r, g, b, color):
     # Adjust the r, g, b planes using color. Return three updated planes.
     r_chan = 1.0 + float(color.get("redChannel", 0)) / 100.0

@@ -1,9 +1,12 @@
 # PixelStudio | Advanced DIP / Noise Poisson
-# Simulates photon-counting shot noise whose variance scales with pixel intensity.
 import numpy as np
 from pixels import clamp255
 
+# ------------------------------------------------------------------
 # Start noise_poisson
+# Approximate photon noise by scaling random Gaussian values by the square root
+# of intensity.
+# ------------------------------------------------------------------
 def noise_poisson(out, settings):
     # I' ≈ I + s · √I · N(0, 1)  (Gaussian approximation to Poisson(λ=I))
     # Inputs from the card: intensity, seed.

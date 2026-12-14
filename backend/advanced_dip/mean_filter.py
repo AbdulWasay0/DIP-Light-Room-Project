@@ -1,9 +1,12 @@
 # PixelStudio | Advanced DIP / Mean Filter
-# Smooths image and reduces Gaussian/uniform noise by averaging local neighborhoods.
 import numpy as np
 import cv2
 
+# ------------------------------------------------------------------
 # Start mean_filter
+# Smooths image and reduces Gaussian/uniform noise by averaging local
+# neighborhoods.
+# ------------------------------------------------------------------
 def mean_filter(out, settings):
     # g(x,y) = (1 / k²) · Σ f(x+i, y+j)
     # Inputs from the card: kernelSize.

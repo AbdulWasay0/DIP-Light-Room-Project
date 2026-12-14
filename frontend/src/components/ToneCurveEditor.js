@@ -9,6 +9,10 @@ const CHANNELS = [
   { key: "b", label: "Blue", color: "#3B82F6" },
 ];
 
+/**---------------------------------------------------------------
+ * ToneCurveEditor()
+ * Edit control points and display the curve interpolated by Python.
+ *---------------------------------------------------------------*/
 export default function ToneCurveEditor({ curve, onChange, onCommit }) {
   const [channel, setChannel] = useState("rgb");
   const [dragIdx, setDragIdx] = useState(null);
@@ -20,6 +24,10 @@ export default function ToneCurveEditor({ curve, onChange, onCommit }) {
   ];
   const lut = useTool("curve", { points });
 
+  /**---------------------------------------------------------------
+   * getCoords()
+   * Map the pointer position into tone curve coordinates.
+   *---------------------------------------------------------------*/
   const getCoords = (e) => {
     const rect = svgRef.current.getBoundingClientRect();
     const x = clamp(((e.clientX - rect.left) / rect.width) * 255, 0, 255);
@@ -27,6 +35,10 @@ export default function ToneCurveEditor({ curve, onChange, onCommit }) {
     return [Math.round(x), Math.round(y)];
   };
 
+  /**---------------------------------------------------------------
+   * handlePointerDown()
+   * Select or add a point to begin editing the curve.
+   *---------------------------------------------------------------*/
   const handlePointerDown = (e) => {
     const [cx, cy] = getCoords(e);
     // Check if near an existing point
@@ -52,6 +64,10 @@ export default function ToneCurveEditor({ curve, onChange, onCommit }) {
     }
   };
 
+  /**---------------------------------------------------------------
+   * handlePointerMove()
+   * Move the active control point within the graph.
+   *---------------------------------------------------------------*/
   const handlePointerMove = (e) => {
     if (dragIdx === null) return;
     const [cx, cy] = getCoords(e);
@@ -64,6 +80,10 @@ export default function ToneCurveEditor({ curve, onChange, onCommit }) {
     onChange({ ...curve, [channel]: next });
   };
 
+  /**---------------------------------------------------------------
+   * handlePointerUp()
+   * Finish the current curve edit.
+   *---------------------------------------------------------------*/
   const handlePointerUp = () => {
     if (dragIdx !== null) {
       setDragIdx(null);
@@ -71,6 +91,10 @@ export default function ToneCurveEditor({ curve, onChange, onCommit }) {
     }
   };
 
+  /**---------------------------------------------------------------
+   * handleDoubleClickPoint()
+   * Remove an editable curve point on double click.
+   *---------------------------------------------------------------*/
   const handleDoubleClickPoint = (idx, e) => {
     e.stopPropagation();
     if (idx === 0 || idx === points.length - 1) return; // keep endpoints
@@ -79,6 +103,10 @@ export default function ToneCurveEditor({ curve, onChange, onCommit }) {
     if (onCommit) onCommit("Tone Curve Point Removed");
   };
 
+  /**---------------------------------------------------------------
+   * resetChannel()
+   * Restore the default curve for the selected channel.
+   *---------------------------------------------------------------*/
   const resetChannel = () => {
     onChange({
       ...curve,

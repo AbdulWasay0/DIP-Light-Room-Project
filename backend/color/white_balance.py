@@ -1,8 +1,10 @@
 # PixelStudio | Color / White Balance
-# Temperature shifts red and blue oppositely. Tint offsets green.
 import numpy as np
 
+# ------------------------------------------------------------------
 # Start white_balance
+# Temperature shifts red and blue oppositely. Tint offsets green.
+# ------------------------------------------------------------------
 def white_balance(r, g, b, color):
     # Adjust the r, g, b planes using color. Return three updated planes.
     temp_shift = float(color.get("temperature", 0)) * 0.65

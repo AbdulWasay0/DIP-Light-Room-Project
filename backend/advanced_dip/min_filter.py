@@ -1,9 +1,12 @@
 # PixelStudio | Advanced DIP / Min Filter
-# Replaces each pixel with the darkest value in its neighborhood (removes bright salt noise).
 import numpy as np
 import cv2
 
+# ------------------------------------------------------------------
 # Start min_filter
+# Replaces each pixel with the darkest value in its neighborhood (removes bright
+# salt noise).
+# ------------------------------------------------------------------
 def min_filter(out, settings):
     # g(x,y) = min{ f(x+i, y+j) }
     # Inputs from the card: kernelSize.

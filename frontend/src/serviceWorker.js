@@ -20,6 +20,10 @@ const isLocalhost = Boolean(
     )
 );
 
+/**---------------------------------------------------------------
+ * register()
+ * Register a service worker when the production environment supports it.
+ *---------------------------------------------------------------*/
 export function register(config) {
   if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
     // The URL constructor is available in all browsers that support SW.
@@ -54,6 +58,10 @@ export function register(config) {
   }
 }
 
+/**---------------------------------------------------------------
+ * registerValidSW()
+ * Install the worker and track available updates.
+ *---------------------------------------------------------------*/
 function registerValidSW(swUrl, config) {
   navigator.serviceWorker
     .register(swUrl)
@@ -98,6 +106,10 @@ function registerValidSW(swUrl, config) {
     });
 }
 
+/**---------------------------------------------------------------
+ * checkValidServiceWorker()
+ * Check that the worker script exists before registration.
+ *---------------------------------------------------------------*/
 function checkValidServiceWorker(swUrl, config) {
   // Check if the service worker can be found. If it can't reload the page.
   fetch(swUrl, {
@@ -128,6 +140,10 @@ function checkValidServiceWorker(swUrl, config) {
     });
 }
 
+/**---------------------------------------------------------------
+ * unregister()
+ * Disable an existing service worker registration.
+ *---------------------------------------------------------------*/
 export function unregister() {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.ready

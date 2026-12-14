@@ -1,9 +1,11 @@
 # PixelStudio | Advanced DIP / Gamma
-# Applies nonlinear power-law tonal mapping; γ < 1 brightens, γ > 1 darkens.
 import numpy as np
 from pixels import clamp255
 
+# ------------------------------------------------------------------
 # Start gamma
+# Applies nonlinear power-law tonal mapping; γ < 1 brightens, γ > 1 darkens.
+# ------------------------------------------------------------------
 def gamma(out, settings):
     # s = 255 · c · (r / 255)^γ
     # Inputs from the card: gamma, c.

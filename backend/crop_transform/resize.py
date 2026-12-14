@@ -1,8 +1,10 @@
 # PixelStudio | Crop Transform / Resize
-# Use Lanczos resampling and limit only the preview dimensions.
 from PIL import Image
 
+# ------------------------------------------------------------------
 # Start resize
+# Use Lanczos resampling and limit only the preview dimensions.
+# ------------------------------------------------------------------
 def resize(img, transform, max_preview_dim):
     # max_preview_dim caps the long side. skip_crop exposes the entire frame for the overlay.
     # Apply transform, max_preview_dim to Pillow image img. Return the transformed image.

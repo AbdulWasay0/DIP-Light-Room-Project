@@ -13,6 +13,11 @@ const CATEGORIES = [
   "Noise Simulation",
 ];
 
+/**---------------------------------------------------------------
+ * AdvancedDipPanel()
+ * Display the Python algorithm catalog and the ordered list of selected
+ * operations.
+ *---------------------------------------------------------------*/
 export default function AdvancedDipPanel({ params, onChangeParams, onCommit }) {
   const [selectedCat, setSelectedCat] = useState(CATEGORIES[0]);
   const [expandedInfoType, setExpandedInfoType] = useState(null);
@@ -20,6 +25,10 @@ export default function AdvancedDipPanel({ params, onChangeParams, onCommit }) {
   const ops = params.advancedOps || [];
   const catalogForCat = editor.catalog.filter((c) => c.category === selectedCat);
 
+  /**---------------------------------------------------------------
+   * addOp()
+   * Add an operation with its starting parameters.
+   *---------------------------------------------------------------*/
   const addOp = (spec) => {
     const newOp = {
       id: `dip_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -31,6 +40,10 @@ export default function AdvancedDipPanel({ params, onChangeParams, onCommit }) {
     onCommit(`Add DIP: ${spec.name}`);
   };
 
+  /**---------------------------------------------------------------
+   * updateOpParam()
+   * Change a setting on one operation in the list.
+   *---------------------------------------------------------------*/
   const updateOpParam = (opId, key, val, commitLabel = null) => {
     const next = ops.map((o) =>
       o.id === opId ? { ...o, params: { ...o.params, [key]: val } } : o
@@ -39,18 +52,30 @@ export default function AdvancedDipPanel({ params, onChangeParams, onCommit }) {
     if (commitLabel) onCommit(commitLabel);
   };
 
+  /**---------------------------------------------------------------
+   * toggleOp()
+   * Enable or skip an operation without removing its settings.
+   *---------------------------------------------------------------*/
   const toggleOp = (opId) => {
     const next = ops.map((o) => (o.id === opId ? { ...o, enabled: !o.enabled } : o));
     onChangeParams({ ...params, advancedOps: next });
     onCommit("Toggle DIP Operation");
   };
 
+  /**---------------------------------------------------------------
+   * removeOp()
+   * Delete the selected operation from the processing sequence.
+   *---------------------------------------------------------------*/
   const removeOp = (opId) => {
     const next = ops.filter((o) => o.id !== opId);
     onChangeParams({ ...params, advancedOps: next });
     onCommit("Remove DIP Operation");
   };
 
+  /**---------------------------------------------------------------
+   * clearOps()
+   * Remove all Advanced DIP operations.
+   *---------------------------------------------------------------*/
   const clearOps = () => {
     onChangeParams({ ...params, advancedOps: [] });
     onCommit("Clear DIP Pipeline");

@@ -27,34 +27,42 @@ if os.environ.get("RENDER"):
 catalog = json.loads((root / "advanced_dip/catalog.json").read_text(encoding="utf8"))
 
 
+# ------------------------------------------------------------------
 # Start editor
+# Serve the compiled editor HTML from the local build directory.
+# ------------------------------------------------------------------
 @app.get("/")
 def editor():
-    # Serve the compiled editor HTML from the local build directory.
     return app.send_static_file("index.html")
 # End editor
 
 
+# ------------------------------------------------------------------
 # Start error_response
+# Translate a Flask HTTP error into a JSON detail and its original status code.
+# ------------------------------------------------------------------
 @app.errorhandler(HTTPException)
 def error_response(error):
-    # Translate a Flask HTTP error into a JSON detail and its original status code.
     return {"detail": error.description}, error.code
 # End error_response
 
 
+# ------------------------------------------------------------------
 # Start health
+# Count resident originals and return the local engine status.
+# ------------------------------------------------------------------
 @app.get("/api/health")
 def health():
-    # Count resident originals and return the local engine status.
     return {"status": "ok", "engine": "python", "imagesLoaded": image_count()}
 # End health
 
 
+# ------------------------------------------------------------------
 # Start settings
+# Precompute all eight sets once per editor load so preset clicks stay instant.
+# ------------------------------------------------------------------
 @app.get("/api/editor")
 def settings():
-    # Precompute all eight sets once per editor load so preset clicks stay instant.
     # Return the catalog, defaults and independent parameter sets for the Presets page.
     presets = [dict(id=p["id"], name=p["name"], description=p["description"],
                     params=apply_preset(p)) for p in PRESETS]
@@ -62,18 +70,23 @@ def settings():
 # End settings
 
 
+# ------------------------------------------------------------------
 # Start curve
+# Interpolate the posted control points and return 256 levels for the SVG graph.
+# ------------------------------------------------------------------
 @app.post("/api/curve")
 def curve():
-    # Interpolate the posted control points and return 256 levels for the SVG graph.
     return build_curve_lut(request.get_json()["points"]).tolist()
 # End curve
 
 
+# ------------------------------------------------------------------
 # Start geometry
+# Read source dimensions and transform controls. Return displayed sizes or a
+# requested edit patch.
+# ------------------------------------------------------------------
 @app.post("/api/geometry")
 def geometry():
-    # Read source dimensions and transform controls. Return displayed sizes or a requested edit patch.
     data = request.get_json()
     transform = data["transform"]
     dims = dimensions(data["width"], data["height"], transform)
@@ -85,10 +98,12 @@ def geometry():
 # End geometry
 
 
+# ------------------------------------------------------------------
 # Start upload
+# Pass the multipart file to the library and return thumbnail metadata.
+# ------------------------------------------------------------------
 @app.post("/api/images/upload")
 def upload():
-    # Pass the multipart file to the library and return thumbnail metadata.
     return upload_image(request.files.get("file"))
 # End upload
 
@@ -97,9 +112,12 @@ app.add_url_rule("/api/images/<image_id>", view_func=remove_image, methods=["DEL
 app.add_url_rule("/api/images", view_func=clear_library, methods=["DELETE"])
 
 
+# ------------------------------------------------------------------
 # Start edit_request
+# Read JSON and return the validated settings envelope, rejecting missing
+# parameters.
+# ------------------------------------------------------------------
 def edit_request():
-    # Read JSON and return the validated settings envelope, rejecting missing parameters.
     data = request.get_json()
     if not isinstance(data, dict) or not isinstance(data.get("params"), dict):
         abort(400, description="Expected editor parameters.")
@@ -107,18 +125,22 @@ def edit_request():
 # End edit_request
 
 
+# ------------------------------------------------------------------
 # Start process
+# Look up image_id and return its rendered preview and histogram data.
+# ------------------------------------------------------------------
 @app.post("/api/images/<image_id>/process")
 def process(image_id):
-    # Look up image_id and return its rendered preview and histogram data.
     return render_preview(get_image(image_id), edit_request())
 # End process
 
 
+# ------------------------------------------------------------------
 # Start export
+# Look up image_id and return the requested full-size file response.
+# ------------------------------------------------------------------
 @app.post("/api/images/<image_id>/export")
 def export(image_id):
-    # Look up image_id and return the requested full-size file response.
     return export_image(get_image(image_id), edit_request())
 # End export
 

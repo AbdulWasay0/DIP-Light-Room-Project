@@ -6,6 +6,10 @@ import {
 } from "../types/editorDefaults";
 import { uploadImageToBackend } from "./apiClient";
 
+/**---------------------------------------------------------------
+ * formatBytes()
+ * Display a file size in readable units.
+ *---------------------------------------------------------------*/
 export function formatBytes(bytes) {
   if (!bytes || bytes === 0) return "0 B";
   const k = 1024;
@@ -14,6 +18,10 @@ export function formatBytes(bytes) {
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;
 }
 
+/**---------------------------------------------------------------
+ * validateImageFile()
+ * Check the file type, size and duplicate status before uploading.
+ *---------------------------------------------------------------*/
 export function validateImageFile(file, existingImages, maxFileSizeMB) {
   if (!file) return { valid: false, reason: "No file provided." };
 
@@ -57,6 +65,10 @@ export function validateImageFile(file, existingImages, maxFileSizeMB) {
  * Uploads the image File to the Python FastAPI backend, which validates, decodes,
  * generates the thumbnail, and stores the original PIL image in memory.
  */
+/**---------------------------------------------------------------
+ * loadImageRecord()
+ * Combine upload metadata and initial editor settings into a gallery entry.
+ *---------------------------------------------------------------*/
 export async function loadImageRecord(file) {
   const data = await uploadImageToBackend(file);
   const initialParams = createDefaultParams();

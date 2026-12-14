@@ -1,6 +1,10 @@
 import React from "react";
 import CollapsibleSection from "../../components/CollapsibleSection";
 
+/**---------------------------------------------------------------
+ * HistoryPanel()
+ * List saved edits and let the user jump to an earlier state.
+ *---------------------------------------------------------------*/
 export default function HistoryPanel({ history, historyIndex, onJumpHistory }) {
   return (
     <CollapsibleSection title={`Editing History (${history.length})`} defaultOpen>

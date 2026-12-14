@@ -1,8 +1,10 @@
 # PixelStudio | Effects / Invert
-# Subtract each channel from the maximum intensity.
 
 
+# ------------------------------------------------------------------
 # Start apply_invert
+# Subtract each channel from the maximum intensity.
+# ------------------------------------------------------------------
 def apply_invert(rgb_f, effects):
     # Use effects on floating RGB planes. Return values before final byte rounding.
     if effects.get("invert"):

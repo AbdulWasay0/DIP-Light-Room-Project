@@ -1,10 +1,13 @@
 # PixelStudio | Advanced DIP / Noise Gaussian
-# Adds zero-mean (or shifted) normally distributed sensor noise for filter benchmarking.
 import numpy as np
 import math
 from pixels import clamp255
 
+# ------------------------------------------------------------------
 # Start noise_gaussian
+# Adds zero-mean (or shifted) normally distributed sensor noise for filter
+# benchmarking.
+# ------------------------------------------------------------------
 def noise_gaussian(out, settings):
     # I'(x,y) = I(x,y) + η,  η ~ N(μ, σ²)
     # Inputs from the card: mean, variance, intensity, seed.

@@ -1,9 +1,11 @@
 # PixelStudio | Effects / Dehaze
-# Estimate atmospheric light using the maximum dark channel.
 import numpy as np
 from pixels import clamp255
 
+# ------------------------------------------------------------------
 # Start apply_dehaze
+# Estimate atmospheric light using the maximum dark channel.
+# ------------------------------------------------------------------
 def apply_dehaze(rgba: np.ndarray, amount: float) -> np.ndarray:
     # Read RGBA pixels and amount. Return filtered pixels with alpha intact.
     """Dark Channel Prior approximation for atmospheric haze reduction."""

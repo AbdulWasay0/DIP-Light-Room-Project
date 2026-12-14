@@ -1,11 +1,13 @@
 # PixelStudio | Advanced DIP / Prewitt
-# Detects edges using uniform 3×3 derivative masks without central weighting.
 import numpy as np
 import cv2
 from advanced_dip.shared import _to_luminance
 from advanced_dip.shared import _write_gray_to_rgba
 
+# ------------------------------------------------------------------
 # Start prewitt
+# Detects edges using uniform 3×3 derivative masks without central weighting.
+# ------------------------------------------------------------------
 def prewitt(out, settings):
     # |∇f| = √(G_x² + G_y²),  G_x = [-1 0 1; -1 0 1; -1 0 1] * f
     # This operation has no adjustable settings.

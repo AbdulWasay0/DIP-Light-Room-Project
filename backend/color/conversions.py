@@ -3,9 +3,12 @@
 import numpy as np
 from pixels import clamp255
 
+# ------------------------------------------------------------------
 # Start _rgb_to_hsl_vec
+# Use channel extrema to return hue in degrees and unit saturation and lightness
+# planes.
+# ------------------------------------------------------------------
 def _rgb_to_hsl_vec(rgb_f: np.ndarray):
-    # Use channel extrema to return hue in degrees and unit saturation and lightness planes.
     """Vectorized RGB [0..1] (H,W,3) -> H [0..360], S [0..1], L [0..1]."""
     r, g, b = rgb_f[..., 0], rgb_f[..., 1], rgb_f[..., 2]
     cmax = np.maximum(np.maximum(r, g), b)
@@ -31,9 +34,12 @@ def _rgb_to_hsl_vec(rgb_f: np.ndarray):
 # End _rgb_to_hsl_vec
 
 
+# ------------------------------------------------------------------
 # Start _hue_to_rgb_vec
+# Interpolate between lower and upper bounds p and q using the wrapped hue
+# fraction t.
+# ------------------------------------------------------------------
 def _hue_to_rgb_vec(p: np.ndarray, q: np.ndarray, t: np.ndarray) -> np.ndarray:
-    # Interpolate between lower and upper bounds p and q using the wrapped hue fraction t.
     tt = t % 1.0
     out = p.copy()
     m1 = tt < (1.0 / 6.0)
@@ -46,9 +52,11 @@ def _hue_to_rgb_vec(p: np.ndarray, q: np.ndarray, t: np.ndarray) -> np.ndarray:
 # End _hue_to_rgb_vec
 
 
+# ------------------------------------------------------------------
 # Start _hsl_to_rgb_vec
+# Turn hue degrees and unit saturation and lightness into three byte channels.
+# ------------------------------------------------------------------
 def _hsl_to_rgb_vec(h: np.ndarray, s: np.ndarray, l: np.ndarray) -> np.ndarray:
-    # Turn hue degrees and unit saturation and lightness into three byte channels.
     """Vectorized H [0..360], S [0..1], L [0..1] -> uint8 RGB (H,W,3)."""
     hn = (h % 360.0) / 360.0
     q = np.where(l < 0.5, l * (1.0 + s), l + s - l * s)
@@ -65,9 +73,11 @@ def _hsl_to_rgb_vec(h: np.ndarray, s: np.ndarray, l: np.ndarray) -> np.ndarray:
 # End _hsl_to_rgb_vec
 
 
+# ------------------------------------------------------------------
 # Start _hsl_single_to_rgb
+# Convert the grading wheel settings h, s, l into one RGB triplet.
+# ------------------------------------------------------------------
 def _hsl_single_to_rgb(h: float, s: float, l: float):
-    # Convert the grading wheel settings h, s, l into one RGB triplet.
     rgb = _hsl_to_rgb_vec(
         np.array([[h]], dtype=np.float32),
         np.array([[s]], dtype=np.float32),

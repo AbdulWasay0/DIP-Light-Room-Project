@@ -1,8 +1,10 @@
 # PixelStudio | Crop Transform / Crop
-# Convert normalized crop fractions to a bounded pixel rectangle.
 
 
+# ------------------------------------------------------------------
 # Start crop
+# Convert normalized crop fractions to a bounded pixel rectangle.
+# ------------------------------------------------------------------
 def crop(img, transform):
     # Apply transform to Pillow image img. Return the transformed image.
     iw, ih = img.size

@@ -7,7 +7,11 @@ import numpy as np
 import cv2
 from pixels import clamp255
 
+# ------------------------------------------------------------------
 # Start apply_ycbcr_noise_reduction
+# Separate brightness from color in YCbCr so each type of noise can be reduced
+# independently.
+# ------------------------------------------------------------------
 def apply_ycbcr_noise_reduction(rgba: np.ndarray, lum_strength: float, color_strength: float) -> np.ndarray:
     # Read RGBA pixels and lum_strength, color_strength. Return filtered pixels with alpha intact.
     if lum_strength <= 0 and color_strength <= 0:

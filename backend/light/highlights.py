@@ -1,8 +1,10 @@
 # PixelStudio | Light / Highlights
-# Weight the upper range and protect the darkest tones.
 import numpy as np
 
+# ------------------------------------------------------------------
 # Start highlights
+# Weight the upper range and protect the darkest tones.
+# ------------------------------------------------------------------
 def highlights(t, light):
     # Read the highlights slider from light. Return adjusted normalized tones t.
     highlights = float(light.get("highlights", 0)) / 100.0

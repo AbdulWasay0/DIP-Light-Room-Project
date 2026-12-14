@@ -1,9 +1,11 @@
 # PixelStudio | Detail / Gaussian Filter
-# Smooth neighboring RGB values using a Gaussian with standard deviation sigma.
 import numpy as np
 import cv2
 
+# ------------------------------------------------------------------
 # Start gaussian_blur_rgba
+# Smooth neighboring RGB values using a Gaussian with standard deviation sigma.
+# ------------------------------------------------------------------
 def gaussian_blur_rgba(rgba: np.ndarray, sigma: float) -> np.ndarray:
     # Read RGBA pixels and sigma. Return filtered pixels with alpha intact.
     if sigma <= 0.1:

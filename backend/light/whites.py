@@ -1,8 +1,10 @@
 # PixelStudio | Light / Whites
-# Weight bright levels by the cube of intensity.
 import numpy as np
 
+# ------------------------------------------------------------------
 # Start whites
+# Weight bright levels by the cube of intensity.
+# ------------------------------------------------------------------
 def whites(t, light):
     # Read the whites slider from light. Return adjusted normalized tones t.
     whites = float(light.get("whites", 0)) / 100.0

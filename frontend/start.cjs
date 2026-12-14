@@ -3,6 +3,10 @@ const net = require("node:net");
 process.env.NODE_ENV = "development";
 require("react-scripts/config/env");
 const { HOST, PORT } = process.env;
+/**---------------------------------------------------------------
+ * net.createConnection()
+ * Check the configured port before starting the React development server.
+ *---------------------------------------------------------------*/
 const probe = net.createConnection(Number(PORT), HOST);
 probe.once("connect", () => {
   probe.destroy();

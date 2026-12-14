@@ -1,9 +1,11 @@
 # PixelStudio | Advanced DIP / Noise Uniform
-# Adds bounded uniformly distributed quantization/electronic noise in [-A, +A].
 import numpy as np
 from pixels import clamp255
 
+# ------------------------------------------------------------------
 # Start noise_uniform
+# Adds bounded uniformly distributed quantization/electronic noise in [-A, +A].
+# ------------------------------------------------------------------
 def noise_uniform(out, settings):
     # I'(x,y) = I(x,y) + U(-A, +A)
     # Inputs from the card: intensity, seed.

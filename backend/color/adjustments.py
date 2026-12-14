@@ -1,5 +1,4 @@
 # PixelStudio | Color / Adjustments
-# Light and Color. Compose tone tables, then process RGB planes without changing alpha.
 import numpy as np
 from pixels import clamp255
 from light.tone_curve import build_curve_lut
@@ -11,7 +10,11 @@ from color.color_grading import color_grading
 from color.grayscale import grayscale
 from color.sepia import sepia
 
+# ------------------------------------------------------------------
 # Start apply_light_and_color
+# Light and Color. Compose tone tables, then process RGB planes without changing
+# alpha.
+# ------------------------------------------------------------------
 def apply_light_and_color(rgba: np.ndarray, params: dict) -> np.ndarray:
     # Index RGB channels through the tone tables and return a color-adjusted RGBA copy.
     """Apply Light LUT, Tone Curve LUTs, White Balance, RGB Gains, HSL, Vibrance/Sat, Grading, Grayscale, Sepia."""

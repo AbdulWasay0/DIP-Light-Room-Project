@@ -1,11 +1,14 @@
 # PixelStudio | Advanced DIP / Clahe
-# Enhances local contrast in tiles while limiting noise amplification via histogram clipping.
 import numpy as np
 import cv2
 from pixels import clamp255
 from advanced_dip.shared import _to_luminance
 
+# ------------------------------------------------------------------
 # Start clahe
+# Enhances local contrast in tiles while limiting noise amplification via
+# histogram clipping.
+# ------------------------------------------------------------------
 def clahe(out, settings):
     # Tile CDF with bin clip limit β = clipLimit · (N_tile / 256) + bilinear tile interpolation
     # Inputs from the card: tileGrid, clipLimit.

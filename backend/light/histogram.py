@@ -1,8 +1,11 @@
 # PixelStudio | Light / Histogram
-# Real-time histogram on every page. Count RGB and weighted luminance in 256 bins.
 import numpy as np
 
+# ------------------------------------------------------------------
 # Start compute_histogram
+# Count pixels at each level from 0 to 255 for red, green, blue and luminance.
+# The graph shows how often each level occurs.
+# ------------------------------------------------------------------
 def compute_histogram(rgba: np.ndarray) -> dict:
     # Count RGBA samples by channel and return RGB bins, luminance bins and clipping statistics.
     r = rgba[..., 0].ravel()

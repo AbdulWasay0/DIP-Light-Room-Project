@@ -1,11 +1,13 @@
 # PixelStudio | Effects / Local Contrast
-# Keep floating point precision between texture and clarity.
 import numpy as np
 from pixels import clamp255
 from effects.texture import apply_texture
 from effects.clarity import apply_clarity
 
+# ------------------------------------------------------------------
 # Start apply_texture_and_clarity
+# Keep floating point precision between texture and clarity.
+# ------------------------------------------------------------------
 def apply_texture_and_clarity(rgba: np.ndarray, texture: float, clarity: float) -> np.ndarray:
     # Read RGBA pixels and texture, clarity. Return filtered pixels with alpha intact.
     out = rgba.copy()

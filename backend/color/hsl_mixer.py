@@ -1,5 +1,4 @@
 # PixelStudio | Color / Hsl Mixer
-# Feather eight hue bands with cosine weights before global presence adjustments.
 import numpy as np
 import math
 from color.conversions import _rgb_to_hsl_vec
@@ -19,7 +18,11 @@ HSL_CENTERS = [
     ("magenta", 320.0, 40.0),
 ]
 
+# ------------------------------------------------------------------
 # Start hsl_mixer
+# Feather eight hue bands with cosine weights before global presence
+# adjustments.
+# ------------------------------------------------------------------
 def hsl_mixer(r, g, b, color, hsl_cfg):
     # Adjust the r, g, b planes using color, hsl_cfg. Return three updated planes.
     sat_adj = float(color.get("saturation", 0)) / 100.0

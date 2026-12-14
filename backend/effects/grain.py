@@ -1,9 +1,11 @@
 # PixelStudio | Effects / Grain
-# Expand seeded random noise blocks to match image resolution.
 import numpy as np
 import math
 
+# ------------------------------------------------------------------
 # Start apply_grain
+# Expand seeded random noise blocks to match image resolution.
+# ------------------------------------------------------------------
 def apply_grain(rgb_f, effects):
     # Use effects on floating RGB planes. Return values before final byte rounding.
     h, w = rgb_f.shape[:2]

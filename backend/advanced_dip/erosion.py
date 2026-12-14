@@ -1,10 +1,13 @@
 # PixelStudio | Advanced DIP / Erosion
-# Shrinks bright foreground regions and removes small bright specks using a structuring element.
 import cv2
 from advanced_dip.shared import _write_gray_to_rgba
 from advanced_dip.shared import morphology_inputs
 
+# ------------------------------------------------------------------
 # Start erosion
+# Shrinks bright foreground regions and removes small bright specks using a
+# structuring element.
+# ------------------------------------------------------------------
 def erosion(out, settings):
     # (f ⊖ B)(x,y) = min_{(i,j)∈B} f(x+i, y+j)
     # Inputs from the card: binaryMode, shape, kernelSize, iterations.

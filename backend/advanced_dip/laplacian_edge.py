@@ -1,11 +1,14 @@
 # PixelStudio | Advanced DIP / Laplacian Edge
-# Isotropic second-order derivative edge detector highlighting rapid intensity transitions.
 import numpy as np
 import cv2
 from advanced_dip.shared import _to_luminance
 from advanced_dip.shared import _write_gray_to_rgba
 
+# ------------------------------------------------------------------
 # Start laplacian_edge
+# Isotropic second-order derivative edge detector highlighting rapid intensity
+# transitions.
+# ------------------------------------------------------------------
 def laplacian_edge(out, settings):
     # |∇²f| = |f(x+1,y) + f(x-1,y) + f(x,y+1) + f(x,y-1) - 4f(x,y)|
     # This operation has no adjustable settings.

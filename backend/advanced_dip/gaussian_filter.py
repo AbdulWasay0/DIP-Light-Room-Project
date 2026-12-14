@@ -1,9 +1,12 @@
 # PixelStudio | Advanced DIP / Gaussian Filter
-# Applies weighted low-pass smoothing that reduces high-frequency noise more naturally than box blur.
 import numpy as np
 from detail.gaussian_filter import gaussian_blur_rgba
 
+# ------------------------------------------------------------------
 # Start gaussian_filter
+# Applies weighted low-pass smoothing that reduces high-frequency noise more
+# naturally than box blur.
+# ------------------------------------------------------------------
 def gaussian_filter(out, settings):
     # G(x,y) = (1 / 2πσ²) · exp(-(x² + y²) / 2σ²)
     # Inputs from the card: sigma.

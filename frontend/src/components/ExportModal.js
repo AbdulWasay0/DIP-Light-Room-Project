@@ -2,6 +2,10 @@ import React, { useState } from "react";
 import { IconClose, IconExport } from "./Icons";
 import useTool from "../utils/useTool";
 
+/**---------------------------------------------------------------
+ * ExportModal()
+ * Collect the output filename, format and quality.
+ *---------------------------------------------------------------*/
 export default function ExportModal({ image, onClose, onExport }) {
   const baseName = (image?.name || "pixelstudio-image").replace(/\.[^.]+$/, "");
   const [filename, setFilename] = useState(`${baseName}-edited`);
@@ -12,6 +16,10 @@ export default function ExportModal({ image, onClose, onExport }) {
   const dims = useTool("geometry", { width: image.width, height: image.height, transform: image.params.transform });
   if (!dims) return null;
 
+  /**---------------------------------------------------------------
+   * handleSubmit()
+   * Send the chosen export options to the download handler.
+   *---------------------------------------------------------------*/
   const handleSubmit = async (e) => {
     e.preventDefault();
     setExporting(true);
