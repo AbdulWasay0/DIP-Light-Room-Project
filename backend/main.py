@@ -1,10 +1,12 @@
 # PixelStudio | Local Flask API used by all nine editor pages.
 from pathlib import Path
 import socket
+import os
+import secrets
 import json
 from flask import Flask, request, abort
 from werkzeug.exceptions import HTTPException
-from photo_library.management import images, get_image, remove_image, clear_library
+from photo_library.management import image_count, get_image, remove_image, clear_library
 from photo_library.upload import upload_image
 from photo_library.export import export_image
 from editing_history.preview import render_preview
@@ -15,6 +17,13 @@ from presets.apply import DEFAULTS, PRESETS, apply_preset
 root = Path(__file__).resolve().parent
 app = Flask(__name__, static_folder=str(root.parent / "frontend/build"), static_url_path="")
 app.json.sort_keys = False
+app.config.update(
+    SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_hex(32),
+    SESSION_COOKIE_SECURE=bool(os.environ.get("RENDER")),
+    SESSION_COOKIE_SAMESITE="Lax",
+)
+if os.environ.get("RENDER"):
+    app.config["MAX_CONTENT_LENGTH"] = 26 * 1024 * 1024
 catalog = json.loads((root / "advanced_dip/catalog.json").read_text(encoding="utf8"))
 
 
@@ -38,7 +47,7 @@ def error_response(error):
 @app.get("/api/health")
 def health():
     # Count resident originals and return the local engine status.
-    return {"status": "ok", "engine": "python", "imagesLoaded": len(images)}
+    return {"status": "ok", "engine": "python", "imagesLoaded": image_count()}
 # End health
 
 

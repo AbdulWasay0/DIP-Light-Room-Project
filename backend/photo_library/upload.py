@@ -5,7 +5,7 @@ import base64
 from PIL import Image
 from flask import abort
 from photo_library.load import load_image
-from photo_library.management import images
+from photo_library.management import store_image
 
 
 # Start upload_image
@@ -28,7 +28,7 @@ def upload_image(file):
     thumb_url = "data:image/jpeg;base64," + base64.b64encode(t_buf.getvalue()).decode("ascii")
 
     image_id = f"img_{uuid.uuid4().hex[:12]}"
-    images[image_id] = pil_img.convert("RGBA")
+    store_image(image_id, pil_img.convert("RGBA"))
     return {
         "id": image_id, "name": file.filename or "untitled",
         "format": file.content_type or "image/png", "size": len(raw),

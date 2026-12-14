@@ -18,6 +18,21 @@ from main import app
 
 
 class TestPythonDIPEngine(unittest.TestCase):
+    # Start test_library_isolation
+    def test_library_isolation(self):
+        # A different browser must neither export nor clear another visitor's photo.
+        first, second = app.test_client(), app.test_client()
+        buf = io.BytesIO()
+        Image.new("RGB", (12, 12)).save(buf, "PNG")
+        buf.seek(0)
+        result = first.post("/api/images/upload", data={"file": (buf, "photo.png")})
+        path = "/api/images/" + result.get_json()["id"]
+        self.assertEqual(second.post(path + "/export", json={"params": {}}).status_code, 404)
+        second.delete("/api/images")
+        self.assertEqual(first.post(path + "/export", json={"params": {}}).status_code, 200)
+        first.delete(path)
+    # End test_library_isolation
+
     # Start test_catalog
     def test_catalog(self):
         # Exercise every menu entry on a colorful image with nonuniform alpha.

@@ -1,6 +1,14 @@
 const API_BASE = process.env.REACT_APP_API_URL || "";
 
 export async function uploadImageToBackend(file) {
+  // The editor shell can open before the processing service is available.
+  if (!editor.defaults) {
+    try {
+      await loadEditor();
+    } catch {
+      throw new Error("Image processing is unavailable. Please try importing again later.");
+    }
+  }
   const form = new FormData();
   form.append("file", file);
   const res = await fetch(`${API_BASE}/api/images/upload`, {
@@ -70,10 +78,12 @@ export async function clearImagesOnBackend() {
 
 // Load the tool descriptions and complete preset settings once per tab.
 export const editor = {};
-export async function loadEditor() {
+async function loadEditor() {
   const response = await fetch(API_BASE + "/api/editor");
   if (!response.ok) throw new Error("Start the Flask backend and reload.");
-  Object.assign(editor, await response.json());
+  const config = await response.json();
+  if (!config.defaults || !config.catalog || !config.presets) throw new Error("Missing editor settings");
+  Object.assign(editor, config);
 }
 
 export async function toolRequest(path, data, signal) {
